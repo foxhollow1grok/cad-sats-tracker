@@ -1,0 +1,903 @@
+[
+  {
+    "slug": "ndax",
+    "name": "NDAX",
+    "kind": "exchange",
+    "tags": [
+      "interac",
+      "self_custody",
+      "order_book",
+      "recurring",
+      "canadian"
+    ],
+    "pricing_model": "orderbook_live",
+    "live_source": "ndax",
+    "fee_pct": 0.2,
+    "spread_pct": null,
+    "fee_summary": "Flat 0.20% trading fee on every buy and sell, charged on top of the order-book price. No volume tiers, no maker/taker split.",
+    "funding": "Interac e-Transfer, wire and crypto deposits are free. CAD withdrawals: Interac e-Transfer $1.50, EFT $4.99.",
+    "limits": "Interac e-Transfer withdrawals up to $10,000 per transaction. Minimum trade roughly $1 to $5 depending on the coin.",
+    "btc_withdrawal": "Flat network fee per withdrawal (NDAX's own worked example shows 0.00005 BTC), shown before you confirm.",
+    "self_custody": true,
+    "summary": "Calgary-based exchange with a real order book and a flat 0.20% fee. Usually one of the cheapest ways to buy bitcoin in CAD if you're fine placing the order yourself.",
+    "website_url": "https://ndax.io/",
+    "sources": [
+      {
+        "label": "NDAX fees page",
+        "url": "https://ndax.io/fees"
+      }
+    ]
+  },
+  {
+    "slug": "kraken-pro",
+    "name": "Kraken Pro",
+    "kind": "exchange",
+    "tags": [
+      "self_custody",
+      "order_book"
+    ],
+    "pricing_model": "orderbook_live",
+    "live_source": "kraken",
+    "fee_pct": 0.8,
+    "spread_pct": null,
+    "fee_summary": "Starting tier (under US$2.5K 30-day volume): 0.40% maker (limit orders that rest on the book) and 0.80% taker (orders that fill right away). Fees drop as volume grows. We use the 0.80% taker fee.",
+    "funding": "Deposit and withdrawal fees depend on method and are shown in your account before you confirm.",
+    "limits": "Depend on your verification level.",
+    "btc_withdrawal": "0.000015 BTC per bitcoin withdrawal (minimum withdrawal 0.000218 BTC including the fee), per Kraken's support page.",
+    "self_custody": true,
+    "summary": "Kraken's order-book trading screen. Cheaper than the Kraken app's 1% instant buy, especially if you place limit orders (0.40%).",
+    "website_url": "https://pro.kraken.com/",
+    "sources": [
+      {
+        "label": "Kraken Pro fees",
+        "url": "https://www.kraken.com/pro/fees"
+      },
+      {
+        "label": "Kraken crypto withdrawal fees",
+        "url": "https://support.kraken.com/articles/360000767986-cryptocurrency-withdrawal-fees-and-minimums"
+      }
+    ]
+  },
+  {
+    "slug": "kraken",
+    "name": "Kraken (app, instant buy)",
+    "kind": "app",
+    "tags": [
+      "self_custody",
+      "recurring"
+    ],
+    "pricing_model": "unpublished",
+    "live_source": null,
+    "fee_pct": 1.0,
+    "spread_pct": null,
+    "fee_summary": "1% trading fee on instant and recurring buys (1.5% on custom orders), plus a spread inside the price that Kraken doesn't publish. Kraken+ members (paid subscription) get trading fees waived on up to US$10,000 a month; spreads still apply.",
+    "funding": "Payment-method fees may apply (card, Apple Pay/Google Pay, etc.).",
+    "limits": "Depend on your verification level.",
+    "btc_withdrawal": "0.000015 BTC per bitcoin withdrawal, per Kraken's support page.",
+    "self_custody": true,
+    "summary": "Kraken's simple buy button. Easy, but you pay 1% plus a spread. Kraken Pro is the cheaper way in on the same account.",
+    "website_url": "https://www.kraken.com/",
+    "sources": [
+      {
+        "label": "Kraken fee schedule",
+        "url": "https://www.kraken.com/features/fee-schedule"
+      },
+      {
+        "label": "Kraken crypto withdrawal fees",
+        "url": "https://support.kraken.com/articles/360000767986-cryptocurrency-withdrawal-fees-and-minimums"
+      }
+    ]
+  },
+  {
+    "slug": "bull-bitcoin",
+    "name": "Bull Bitcoin",
+    "kind": "app",
+    "tags": [
+      "interac",
+      "self_custody",
+      "non_custodial",
+      "bitcoin_only",
+      "recurring",
+      "canadian"
+    ],
+    "pricing_model": "quote_live",
+    "live_source": "bullbitcoin",
+    "fee_pct": 0,
+    "spread_pct": null,
+    "fee_summary": "No trading fee. The cost is the spread built into its posted buy price (Bull Bitcoin says it's generally about 2%). We pull its live buy price directly, so the spread is already included.",
+    "funding": "Interac e-Transfer, wire and bank bill payment are free. Paying in person at Canada Post costs $3.95.",
+    "limits": "Not published on the pages we checked.",
+    "btc_withdrawal": "Free on-chain payout (express costs the priority network fee). Lightning and Liquid payouts free.",
+    "self_custody": true,
+    "summary": "Bitcoin-only and non-custodial: coins go straight to your own wallet. Pricier than an order book, but you never leave coins on an exchange.",
+    "website_url": "https://www.bullbitcoin.com/",
+    "sources": [
+      {
+        "label": "Bull Bitcoin rates",
+        "url": "https://www.bullbitcoin.com/rates"
+      },
+      {
+        "label": "Bull Bitcoin terms (spread ~2%)",
+        "url": "https://www.bullbitcoin.com/terms/europe"
+      },
+      {
+        "label": "Bitcoin Basics review (Canadian funding details)",
+        "url": "https://bitcoinbasics.com/exchanges/bull-bitcoin/"
+      }
+    ]
+  },
+  {
+    "slug": "shakepay",
+    "name": "Shakepay",
+    "kind": "app",
+    "tags": [
+      "interac",
+      "self_custody",
+      "recurring",
+      "zero_spread_recurring",
+      "canadian"
+    ],
+    "pricing_model": "spread",
+    "live_source": null,
+    "fee_pct": 0,
+    "spread_pct": 2.0,
+    "spread_low_pct": 0.5,
+    "recurring_spread_pct": 0,
+    "fee_summary": "No commission. Shakepay targets a spread of 0.5% to 2.0% over its benchmark price (up to 1.5% more in bad market conditions). We use the top of the normal range, 2.0%. Bitcoin recurring buys get $0 spread starting on day 8.",
+    "funding": "Interac e-Transfer in and out free (min $5, max $10,000). Wire free (min $10,000).",
+    "limits": "Interac e-Transfer up to $10,000 per transfer.",
+    "btc_withdrawal": "Free at normal speed (about 12 hours); fast speed (about 10 minutes) costs a network fee. Minimum 0.00005 BTC.",
+    "self_custody": true,
+    "summary": "Montreal-based app. One-time buys carry a spread, but weekly or daily bitcoin recurring buys are $0 spread after the first week, which makes it one of the cheapest options for stacking every week.",
+    "website_url": "https://shakepay.com/",
+    "sources": [
+      {
+        "label": "Shakepay fees",
+        "url": "https://shakepay.com/fees"
+      },
+      {
+        "label": "How does Shakepay make money? (spread range)",
+        "url": "https://help.shakepay.com/en/articles/3171250-how-does-shakepay-make-money"
+      },
+      {
+        "label": "$0 spread on bitcoin recurring buys",
+        "url": "https://help.shakepay.com/en/articles/14040432-0-spread-on-bitcoin-recurring-buys-and-payroll-auto-buys"
+      }
+    ]
+  },
+  {
+    "slug": "wealthsimple",
+    "name": "Wealthsimple Crypto",
+    "kind": "app",
+    "tags": [
+      "self_custody",
+      "recurring",
+      "canadian"
+    ],
+    "pricing_model": "spread_est",
+    "live_source": null,
+    "fee_pct": 0.5,
+    "spread_pct": 1.0,
+    "small_order_surcharge": 1,
+    "fee_summary": "Flat 0.5% trading fee plus a spread on market orders that Wealthsimple doesn't publish. Its own fee-schedule example uses a 1.00% spread, so that's what we use as an estimate. $1 surcharge on any order under $100. Limit orders have no spread. Active Trader status (50+ trades a month) gets 0% spread.",
+    "funding": "Not covered by the crypto fee schedule.",
+    "limits": "Bitcoin withdrawals have a C$5 minimum.",
+    "btc_withdrawal": "Bitcoin network fee, estimated and shown before you send. C$5 minimum.",
+    "self_custody": true,
+    "summary": "Convenient if you already invest with Wealthsimple. Placing a limit order instead of a market order skips the spread. Also see the ETF option: Wealthsimple Trade has $0 commissions on Canadian bitcoin ETFs.",
+    "website_url": "https://www.wealthsimple.com/en-ca/crypto",
+    "sources": [
+      {
+        "label": "Wealthsimple crypto fee schedule",
+        "url": "https://www.wealthsimple.com/en-ca/legal/fees/crypto"
+      },
+      {
+        "label": "What crypto buy and sell prices include",
+        "url": "https://help.wealthsimple.com/hc/en-ca/articles/360058451693-What-crypto-buy-and-sell-prices-include"
+      },
+      {
+        "label": "Withdraw crypto to an external wallet",
+        "url": "https://help.wealthsimple.com/hc/en-ca/articles/4415114270363-Withdraw-crypto-to-an-external-wallet"
+      }
+    ]
+  },
+  {
+    "slug": "newton",
+    "name": "Newton",
+    "kind": "app",
+    "tags": [
+      "self_custody",
+      "canadian"
+    ],
+    "pricing_model": "fee_only",
+    "live_source": null,
+    "fee_pct": 1.15,
+    "spread_pct": null,
+    "fee_summary": "Trading fee of 1.00% to 1.15% for BTC (Tier 1), shown for each trade. We use 1.15%. Signature Program clients may get fees as low as 0.05%.",
+    "funding": "Not verified on the pages we checked.",
+    "limits": "Not published on the pages we checked.",
+    "btc_withdrawal": "Free Lane: Newton covers the network fee, processed nightly. Standard: network fee, about 2 hours. Fast: $10 plus network fee, 20 to 30 minutes.",
+    "self_custody": true,
+    "summary": "Toronto-based app with a simple explicit fee. The free nightly withdrawal lane is handy for moving coins to your own wallet.",
+    "website_url": "https://www.newton.co/",
+    "sources": [
+      {
+        "label": "Newton fees",
+        "url": "https://www.newton.co/fees"
+      },
+      {
+        "label": "Newton BTC withdrawal lanes",
+        "url": "https://help.newton.co/hc/en-us/articles/31400699125395-BTC-Withdrawal-Lanes"
+      }
+    ]
+  },
+  {
+    "slug": "bitbuy",
+    "name": "Bitbuy (Express trade)",
+    "kind": "app",
+    "tags": [
+      "interac",
+      "self_custody",
+      "canadian"
+    ],
+    "pricing_model": "unpublished",
+    "live_source": null,
+    "fee_pct": 0,
+    "spread_pct": null,
+    "fee_summary": "Express trade has no trading fee; Bitbuy builds a spread into the quote instead, and doesn't publish its size.",
+    "funding": "Interac e-Transfer deposits free (min $10, max $15,000). Crypto deposits free.",
+    "limits": "Interac e-Transfer withdrawals limited to 1 per 24 hours.",
+    "btc_withdrawal": "Dynamic fee based on network conditions, shown before you confirm.",
+    "self_custody": true,
+    "summary": "Big Canadian exchange with a simple buy screen. If you want a known cost, use Bitbuy Pro trade instead.",
+    "website_url": "https://bitbuy.ca/",
+    "sources": [
+      {
+        "label": "Bitbuy fee schedule (updated July 22, 2026)",
+        "url": "https://bitbuy.ca/en/fees"
+      }
+    ]
+  },
+  {
+    "slug": "bitbuy-pro",
+    "name": "Bitbuy Pro trade",
+    "kind": "exchange",
+    "tags": [
+      "interac",
+      "self_custody",
+      "order_book",
+      "canadian"
+    ],
+    "pricing_model": "orderbook_est",
+    "live_source": null,
+    "fee_pct": 0.5,
+    "spread_pct": null,
+    "fee_summary": "0.50% maker and 0.50% taker at the starting tier, dropping with volume (0.10% taker / 0% maker at $5M+).",
+    "funding": "Interac e-Transfer deposits free (min $10, max $15,000). Crypto deposits free.",
+    "limits": "Interac e-Transfer withdrawals limited to 1 per 24 hours.",
+    "btc_withdrawal": "Dynamic fee based on network conditions, shown before you confirm.",
+    "self_custody": true,
+    "summary": "Bitbuy's order-book mode. We don't have a public live price feed for Bitbuy, so its sats estimate uses the market price plus the 0.50% fee.",
+    "website_url": "https://bitbuy.ca/",
+    "sources": [
+      {
+        "label": "Bitbuy fee schedule (updated July 22, 2026)",
+        "url": "https://bitbuy.ca/en/fees"
+      }
+    ]
+  },
+  {
+    "slug": "bitcoin-well",
+    "name": "Bitcoin Well",
+    "kind": "app",
+    "tags": [
+      "self_custody",
+      "non_custodial",
+      "bitcoin_only",
+      "canadian"
+    ],
+    "pricing_model": "spread",
+    "live_source": null,
+    "fee_pct": 0,
+    "spread_pct": 1.5,
+    "fee_summary": "1.5% spread to buy (2.0% to sell) on the online Bitcoin Portal. Lite Accounts pay 4.0%. No trading fees. ATM and OTC rates differ.",
+    "funding": "Not covered on the rates page.",
+    "limits": "Not published on the pages we checked.",
+    "btc_withdrawal": "No withdrawal fees; self-custody by default.",
+    "self_custody": true,
+    "summary": "Edmonton-based, bitcoin-only, and sends coins to your own wallet by default. Simple published spread.",
+    "website_url": "https://bitcoinwell.com/ca",
+    "sources": [
+      {
+        "label": "Bitcoin Well rates (CA)",
+        "url": "https://bitcoinwell.com/ca/rates"
+      }
+    ]
+  },
+  {
+    "slug": "virgocx",
+    "name": "VirgoCX",
+    "kind": "app",
+    "tags": [
+      "self_custody",
+      "non_custodial",
+      "canadian"
+    ],
+    "pricing_model": "spread",
+    "live_source": null,
+    "fee_pct": 0,
+    "spread_pct": 0.95,
+    "fee_summary": "0.95% spread on BTC and ETH against CAD (may go higher in extreme market conditions). No separate trading fee. Card purchases carry a processing fee (debit 2.99%+, credit 3.99%+).",
+    "funding": "Card processing fees apply to direct card purchases. A $45 account-closing fee applies if you close with a balance.",
+    "limits": "Vary based on your risk level.",
+    "btc_withdrawal": "Non-custodial since April 2025: crypto goes to your wallet. Network fees apply; the first withdrawal each month gets up to $6 subsidized.",
+    "self_custody": true,
+    "summary": "Toronto-based and non-custodial since April 2025, with a fixed published spread for bitcoin.",
+    "website_url": "https://virgocx.ca/",
+    "sources": [
+      {
+        "label": "VirgoCX fees",
+        "url": "https://virgocx.ca/en-fees"
+      }
+    ]
+  },
+  {
+    "slug": "coinsquare",
+    "name": "Coinsquare",
+    "kind": "app",
+    "tags": [
+      "self_custody",
+      "canadian"
+    ],
+    "pricing_model": "spread",
+    "live_source": null,
+    "fee_pct": 0,
+    "spread_pct": 1.85,
+    "spread_low_pct": 0.5,
+    "fee_summary": "Coinsquare Trade: spread of 0.5% to 1.85% disclosed on each quote (up to 2% more in adverse conditions). We use the top of the normal range, 1.85%. Its Robinhood trading system charges a 0.95% fee from November 1, 2026.",
+    "funding": "No deposit fees for fiat or crypto.",
+    "limits": "Not published on the fee schedule.",
+    "btc_withdrawal": "Withdrawal fees vary by asset and are listed on Coinsquare's fees page and shown before you withdraw.",
+    "self_custody": true,
+    "summary": "One of Canada's oldest exchanges (part of WonderFi). Spread-based pricing on its simple trade screen.",
+    "website_url": "https://www.coinsquare.com/",
+    "sources": [
+      {
+        "label": "Coinsquare fee schedule (effective Oct 1, 2026)",
+        "url": "https://www.coinsquare.com/en-ca/legal/ccml-fs"
+      },
+      {
+        "label": "Coinsquare fees page",
+        "url": "https://www.coinsquare.com/en-ca/fees"
+      }
+    ]
+  },
+  {
+    "slug": "netcoins",
+    "name": "Netcoins",
+    "kind": "app",
+    "tags": [
+      "interac",
+      "self_custody",
+      "canadian"
+    ],
+    "pricing_model": "unpublished",
+    "live_source": null,
+    "fee_pct": 0,
+    "spread_pct": null,
+    "fee_summary": "All-in pricing: the price you see includes Netcoins' spread, with no separate trading fee. The spread size isn't published.",
+    "funding": "Interac e-Transfer free both ways. Crypto deposits free. Wires free for deposits over $3,000; $50 fee on wire withdrawals under $25,000.",
+    "limits": "Not published on the fees page.",
+    "btc_withdrawal": "0.00014 BTC flat (minimum withdrawal 0.00028 BTC).",
+    "self_custody": true,
+    "summary": "Vancouver-based exchange owned by TSXV-listed Surge Digital. Free Interac in and out.",
+    "website_url": "https://netcoins.com/",
+    "sources": [
+      {
+        "label": "Netcoins fees",
+        "url": "https://netcoins.com/fees"
+      }
+    ]
+  },
+  {
+    "slug": "coinbase",
+    "name": "Coinbase",
+    "kind": "app",
+    "tags": [
+      "self_custody",
+      "recurring"
+    ],
+    "pricing_model": "unpublished",
+    "live_source": null,
+    "fee_pct": 0,
+    "spread_pct": null,
+    "fee_summary": "Simple buys include a spread in the quoted price plus a Coinbase fee that varies by payment method, order size and region. Neither is published as a fixed number; you see both on the order preview. Limit orders add a 1% execution fee. Coinbase Advanced has no spread.",
+    "funding": "Fees depend on payment method, shown before you confirm.",
+    "limits": "Depend on your verification level.",
+    "btc_withdrawal": "Network fee estimated by Coinbase at the time you send.",
+    "self_custody": true,
+    "summary": "The biggest US exchange, available in Canada. Check the order preview carefully: spread plus fee can add up.",
+    "website_url": "https://www.coinbase.com/en-ca",
+    "sources": [
+      {
+        "label": "Coinbase pricing and fees disclosures",
+        "url": "https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees"
+      }
+    ]
+  },
+  {
+    "slug": "crypto-com",
+    "name": "Crypto.com",
+    "kind": "app",
+    "tags": [
+      "self_custody"
+    ],
+    "pricing_model": "unpublished",
+    "live_source": null,
+    "fee_pct": 0,
+    "spread_pct": null,
+    "fee_summary": "Crypto.com doesn't publish a fixed fee or spread for app buys in Canada on the pages we checked. Check the trade preview.",
+    "funding": "CAD deposits via Interac Request Money cost 1%, capped at C$10.",
+    "limits": "Not published on the pages we checked.",
+    "btc_withdrawal": "Not published on the pages we checked.",
+    "self_custody": true,
+    "summary": "Large global app with a Canadian entity. Costs aren't published as fixed numbers, so compare the preview against an order-book exchange.",
+    "website_url": "https://crypto.com/ca",
+    "sources": [
+      {
+        "label": "Crypto.com Canada",
+        "url": "https://crypto.com/ca"
+      },
+      {
+        "label": "CAD deposit via Interac Request Money",
+        "url": "https://help.crypto.com/en/articles/9229617-cad-deposit-via-interac-request-money"
+      }
+    ]
+  },
+  {
+    "slug": "fbtc",
+    "name": "Fidelity Advantage Bitcoin ETF (FBTC)",
+    "kind": "etf",
+    "ticker": "FBTC",
+    "tags": [
+      "etf",
+      "tfsa_rrsp"
+    ],
+    "pricing_model": "etf",
+    "live_source": null,
+    "mgmt_fee_pct": 0.32,
+    "mer_pct": 0.35,
+    "fee_summary": "Management fee 0.32%, MER 0.35% (as of March 31, 2026). You pay this every year you hold it, plus any brokerage commission.",
+    "funding": "Buy through any brokerage account, including TFSA and RRSP.",
+    "limits": "Trades on the TSX during market hours.",
+    "btc_withdrawal": "Not possible: an ETF holds the bitcoin for you. You can't move it to your own wallet.",
+    "self_custody": false,
+    "summary": "The cheapest Canadian spot bitcoin ETF by MER. Good for TFSA/RRSP holders who don't need to hold the coins themselves.",
+    "website_url": "https://www.fidelity.ca/en/products/etfs/fbtc/",
+    "sources": [
+      {
+        "label": "Fidelity FBTC product page",
+        "url": "https://www.fidelity.ca/en/products/etfs/fbtc/"
+      }
+    ]
+  },
+  {
+    "slug": "btcx",
+    "name": "CI Galaxy Bitcoin ETF (BTCX.B)",
+    "kind": "etf",
+    "ticker": "BTCX.B",
+    "tags": [
+      "etf",
+      "tfsa_rrsp"
+    ],
+    "pricing_model": "etf",
+    "live_source": null,
+    "mgmt_fee_pct": 0.4,
+    "mer_pct": 0.68,
+    "fee_summary": "Management fee 0.40%, MER 0.68% for the CAD units (BTCX.B), per CI's ETF Facts.",
+    "funding": "Buy through any brokerage account, including TFSA and RRSP.",
+    "limits": "Trades on the TSX during market hours.",
+    "btc_withdrawal": "Not possible: an ETF holds the bitcoin for you.",
+    "self_custody": false,
+    "summary": "CI Global Asset Management's spot bitcoin ETF, sub-advised by Galaxy.",
+    "website_url": "https://funds.cifinancial.com/en/funds/alternative_investments/CIGalaxyBitcoinETF.html",
+    "sources": [
+      {
+        "label": "CI Galaxy Bitcoin ETF page",
+        "url": "https://funds.cifinancial.com/en/funds/alternative_investments/CIGalaxyBitcoinETF.html"
+      },
+      {
+        "label": "CI Galaxy Bitcoin ETF Facts",
+        "url": "https://funds.cifinancial.com/en/documents/static/Fund_ETF_Facts_(POS)/Alternative_Investments/51750/CIGalaxyBitcoinETF_ETF_fact_document.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "btcc",
+    "name": "Purpose Bitcoin ETF (BTCC.B)",
+    "kind": "etf",
+    "ticker": "BTCC.B",
+    "tags": [
+      "etf",
+      "tfsa_rrsp"
+    ],
+    "pricing_model": "etf",
+    "live_source": null,
+    "mgmt_fee_pct": 1.0,
+    "mer_pct": 1.29,
+    "fee_summary": "Management fee 1.00%, MER 1.29% (as of June 30, 2026).",
+    "funding": "Buy through any brokerage account, including TFSA and RRSP.",
+    "limits": "Trades on the TSX during market hours.",
+    "btc_withdrawal": "Not possible: an ETF holds the bitcoin for you.",
+    "self_custody": false,
+    "summary": "The world's first spot bitcoin ETF (2021). The biggest Canadian one, but pricier than FBTC.",
+    "website_url": "https://www.purposeinvest.com/funds/purpose-bitcoin-etf",
+    "sources": [
+      {
+        "label": "Purpose Bitcoin ETF page",
+        "url": "https://www.purposeinvest.com/funds/purpose-bitcoin-etf"
+      }
+    ]
+  },
+  {
+    "slug": "btcc-j",
+    "name": "Purpose Bitcoin ETF, non-currency-hedged no-cash units (BTCC.J)",
+    "kind": "etf",
+    "ticker": "BTCC.J",
+    "tags": [
+      "etf",
+      "tfsa_rrsp"
+    ],
+    "pricing_model": "etf",
+    "live_source": null,
+    "mgmt_fee_pct": 1.0,
+    "mer_pct": 1.46,
+    "fee_summary": "Management fee 1.00%, MER 1.46% (as of June 30, 2026), per Purpose.",
+    "funding": "Buy through any brokerage account, including TFSA and RRSP.",
+    "limits": "Trades on the TSX during market hours.",
+    "btc_withdrawal": "Not possible: an ETF holds the bitcoin for you.",
+    "self_custody": false,
+    "summary": "Another unit class of the Purpose Bitcoin ETF. Same fund, higher MER than BTCC.B.",
+    "website_url": "https://www.purposeinvest.com/funds/purpose-bitcoin-etf",
+    "sources": [
+      {
+        "label": "Purpose Bitcoin ETF page",
+        "url": "https://www.purposeinvest.com/funds/purpose-bitcoin-etf"
+      }
+    ]
+  },
+  {
+    "slug": "btcq",
+    "name": "3iQ Bitcoin ETF (BTCQ)",
+    "kind": "etf",
+    "ticker": "BTCQ",
+    "tags": [
+      "etf",
+      "tfsa_rrsp"
+    ],
+    "pricing_model": "etf",
+    "live_source": null,
+    "mgmt_fee_pct": 1.0,
+    "mer_pct": 1.47,
+    "fee_summary": "Management fee 1.00%, MER 1.47%.",
+    "funding": "Buy through any brokerage account, including TFSA and RRSP.",
+    "limits": "Trades on the TSX during market hours.",
+    "btc_withdrawal": "Not possible: an ETF holds the bitcoin for you.",
+    "self_custody": false,
+    "summary": "Toronto-based 3iQ's spot bitcoin ETF.",
+    "website_url": "https://www.3iq.io/our-funds/bitcoin-etf",
+    "sources": [
+      {
+        "label": "3iQ Bitcoin ETF page",
+        "url": "https://www.3iq.io/our-funds/bitcoin-etf"
+      }
+    ]
+  },
+  {
+    "slug": "ebit",
+    "name": "Evolve Bitcoin ETF (EBIT)",
+    "kind": "etf",
+    "ticker": "EBIT",
+    "tags": [
+      "etf",
+      "tfsa_rrsp"
+    ],
+    "pricing_model": "etf",
+    "live_source": null,
+    "mgmt_fee_pct": 0.75,
+    "mer_pct": 1.54,
+    "fee_summary": "Management fee 0.75% plus sales tax. MER 1.54% for CAD units (year ended Dec 31, 2025).",
+    "funding": "Buy through any brokerage account, including TFSA and RRSP.",
+    "limits": "Trades on the TSX during market hours.",
+    "btc_withdrawal": "Not possible: an ETF holds the bitcoin for you.",
+    "self_custody": false,
+    "summary": "Evolve's spot bitcoin ETF. Highest MER of the group.",
+    "website_url": "https://evolveetfs.com/product/ebit/",
+    "sources": [
+      {
+        "label": "Evolve EBIT page",
+        "url": "https://evolveetfs.com/product/ebit/"
+      },
+      {
+        "label": "Evolve Bitcoin ETF MRFP (2025)",
+        "url": "https://evolveetfs.com/wp-content/uploads/2026/03/15-MRFP-Evolve-Bitcoin-ETF-E.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "wealthsimple-trade",
+    "name": "Wealthsimple Trade (for ETFs)",
+    "kind": "broker",
+    "tags": [
+      "broker",
+      "zero_commission",
+      "tfsa_rrsp",
+      "canadian"
+    ],
+    "pricing_model": "broker",
+    "live_source": null,
+    "commission_cad": 0,
+    "fee_summary": "$0 commission on Canadian- and US-listed stocks and ETFs. 1.5% currency conversion on US-listed ETFs from a CAD account (not relevant for Canadian bitcoin ETFs in CAD).",
+    "funding": "No account opening, closing or inactivity fees.",
+    "limits": "Market hours only.",
+    "btc_withdrawal": "Not applicable (ETF).",
+    "self_custody": false,
+    "summary": "A $0 way to buy Canadian bitcoin ETFs like FBTC, including in a TFSA or RRSP.",
+    "website_url": "https://www.wealthsimple.com/en-ca/trade",
+    "sources": [
+      {
+        "label": "Wealthsimple Trade fee schedule",
+        "url": "https://www.wealthsimple.com/en-ca/legal/fees/trade"
+      }
+    ]
+  },
+  {
+    "slug": "questrade",
+    "name": "Questrade (for ETFs)",
+    "kind": "broker",
+    "tags": [
+      "broker",
+      "zero_commission",
+      "tfsa_rrsp",
+      "canadian"
+    ],
+    "pricing_model": "broker",
+    "live_source": null,
+    "commission_cad": 0,
+    "fee_summary": "$0 commission to buy or sell Canadian- and US-listed stocks and ETFs online. Currency conversion 1.5%; some ECN fees on direct-routed US orders.",
+    "funding": "No minimum balance required for $0 commissions.",
+    "limits": "Market hours only.",
+    "btc_withdrawal": "Not applicable (ETF).",
+    "self_custody": false,
+    "summary": "Popular discount broker with $0 stock and ETF trades.",
+    "website_url": "https://www.questrade.com/",
+    "sources": [
+      {
+        "label": "Questrade commissions and fees",
+        "url": "https://www.questrade.com/pricing/self-directed-commissions-plans-fees/"
+      },
+      {
+        "label": "Questrade transaction fees",
+        "url": "https://www.questrade.com/pricing/self-directed-commissions-plans-fees/transaction"
+      }
+    ]
+  },
+  {
+    "slug": "nbdb",
+    "name": "National Bank Direct Brokerage (for ETFs)",
+    "kind": "broker",
+    "tags": [
+      "broker",
+      "zero_commission",
+      "tfsa_rrsp",
+      "canadian"
+    ],
+    "pricing_model": "broker",
+    "live_source": null,
+    "commission_cad": 0,
+    "fee_summary": "$0 commission on online trades of Canadian and US stocks and ETFs. A $100 annual admin fee may apply unless you hold $20,000+ in eligible assets (or meet another exemption).",
+    "funding": "See NBDB pricing.",
+    "limits": "Market hours only.",
+    "btc_withdrawal": "Not applicable (ETF).",
+    "self_custody": false,
+    "summary": "Bank-owned discount broker with $0 online trades.",
+    "website_url": "https://www.nbc.ca/en/direct-brokerage.html",
+    "sources": [
+      {
+        "label": "NBDB rates and pricing",
+        "url": "https://www.nbc.ca/en/direct-brokerage/pricing.html"
+      }
+    ]
+  },
+  {
+    "slug": "qtrade",
+    "name": "Qtrade Direct Investing (for ETFs)",
+    "kind": "broker",
+    "tags": [
+      "broker",
+      "zero_commission",
+      "tfsa_rrsp",
+      "canadian"
+    ],
+    "pricing_model": "broker",
+    "live_source": null,
+    "commission_cad": 0,
+    "fee_summary": "$0 online commission for Canadian and US stocks and all Canadian and US ETFs.",
+    "funding": "See Qtrade pricing.",
+    "limits": "Market hours only.",
+    "btc_withdrawal": "Not applicable (ETF).",
+    "self_custody": false,
+    "summary": "Highly rated online broker that moved to $0 commissions.",
+    "website_url": "https://www.qtrade.ca/",
+    "sources": [
+      {
+        "label": "Qtrade pricing",
+        "url": "https://www.qtrade.ca/en/investor/pricing.html"
+      },
+      {
+        "label": "Qtrade moves to $0 commission trading",
+        "url": "https://www.qtrade.ca/en/investor/about/news/Qtrade-moves-to-0-commission-trading.html"
+      }
+    ]
+  },
+  {
+    "slug": "ibkr",
+    "name": "Interactive Brokers Canada (for ETFs)",
+    "kind": "broker",
+    "tags": [
+      "broker",
+      "tfsa_rrsp"
+    ],
+    "pricing_model": "broker",
+    "live_source": null,
+    "commission_cad": 1,
+    "fee_summary": "Fixed pricing for Canadian stocks and ETFs: CAD 0.01 per share, CAD 1.00 minimum per order, capped at 0.5% of trade value. Exchange/ECN fees may apply.",
+    "funding": "See IBKR pricing.",
+    "limits": "Market hours only.",
+    "btc_withdrawal": "Not applicable (ETF).",
+    "self_custody": false,
+    "summary": "Low-cost broker for active investors. On a C$100 ETF buy, the 0.5% cap means about $0.50.",
+    "website_url": "https://www.interactivebrokers.ca/",
+    "sources": [
+      {
+        "label": "IBKR Canada stock commissions",
+        "url": "https://www.interactivebrokers.ca/en/pricing/commissions-stocks.php"
+      }
+    ]
+  },
+  {
+    "slug": "cibc-investors-edge",
+    "name": "CIBC Investor's Edge (for ETFs)",
+    "kind": "broker",
+    "tags": [
+      "broker",
+      "tfsa_rrsp",
+      "canadian"
+    ],
+    "pricing_model": "broker",
+    "live_source": null,
+    "commission_cad": 6.95,
+    "fee_summary": "$6.95 per online stock/ETF trade (Canada and US). Lower rates for active traders.",
+    "funding": "See CIBC pricing.",
+    "limits": "Market hours only.",
+    "btc_withdrawal": "Not applicable (ETF).",
+    "self_custody": false,
+    "summary": "Big-bank broker. The commission matters a lot on small buys: $6.95 is about 7% of C$100.",
+    "website_url": "https://www.investorsedge.cibc.com/",
+    "sources": [
+      {
+        "label": "CIBC Investor's Edge pricing",
+        "url": "https://www.investorsedge.cibc.com/en/pricing.html"
+      }
+    ]
+  },
+  {
+    "slug": "rbc-direct-investing",
+    "name": "RBC Direct Investing (for ETFs)",
+    "kind": "broker",
+    "tags": [
+      "broker",
+      "tfsa_rrsp",
+      "canadian"
+    ],
+    "pricing_model": "broker",
+    "live_source": null,
+    "commission_cad": 9.95,
+    "fee_summary": "GoSmart accounts (TFSA, FHSA, RRSP): unlimited $0 trades on Canadian and US stocks and ETFs. Full Suite accounts: $9.95 per online trade ($6.95 with 150+ trades a quarter). 50+ select ETFs are $0 in every account type.",
+    "funding": "See RBC pricing.",
+    "limits": "Market hours only.",
+    "btc_withdrawal": "Not applicable (ETF).",
+    "self_custody": false,
+    "summary": "Big-bank broker. A GoSmart TFSA/RRSP/FHSA lets you buy bitcoin ETFs with $0 commission.",
+    "website_url": "https://www.rbcdirectinvesting.com/",
+    "sources": [
+      {
+        "label": "RBC Direct Investing pricing",
+        "url": "https://www.rbcdirectinvesting.com/pricing/"
+      }
+    ]
+  },
+  {
+    "slug": "td-direct-investing",
+    "name": "TD Direct Investing (for ETFs)",
+    "kind": "broker",
+    "tags": [
+      "broker",
+      "tfsa_rrsp",
+      "canadian"
+    ],
+    "pricing_model": "broker",
+    "live_source": null,
+    "commission_cad": 9.99,
+    "fee_summary": "$9.99 per online stock/ETF trade ($7.00 for active traders).",
+    "funding": "See TD pricing.",
+    "limits": "Market hours only.",
+    "btc_withdrawal": "Not applicable (ETF).",
+    "self_custody": false,
+    "summary": "Big-bank broker. Better for larger, less frequent ETF buys.",
+    "website_url": "https://www.td.com/ca/en/investing/direct-investing",
+    "sources": [
+      {
+        "label": "TD Direct Investing pricing",
+        "url": "https://www.td.com/ca/en/investing/direct-investing/pricing"
+      }
+    ]
+  },
+  {
+    "slug": "bmo-investorline",
+    "name": "BMO InvestorLine (for ETFs)",
+    "kind": "broker",
+    "tags": [
+      "broker",
+      "zero_commission",
+      "tfsa_rrsp",
+      "canadian"
+    ],
+    "pricing_model": "broker",
+    "live_source": null,
+    "commission_cad": 0,
+    "fee_summary": "$0 commission on Canadian and US stock and ETF trades for Self-Directed accounts (since September 2026). Options: $0.90 per contract.",
+    "funding": "See BMO pricing.",
+    "limits": "Market hours only.",
+    "btc_withdrawal": "Not applicable (ETF).",
+    "self_custody": false,
+    "summary": "Big-bank broker that moved to $0 stock and ETF trades in September 2026.",
+    "website_url": "https://www.bmo.com/en-ca/main/personal/investments/direct-investing/",
+    "sources": [
+      {
+        "label": "BMO InvestorLine Self-Directed pricing",
+        "url": "https://www.bmo.com/en-ca/main/personal/investments/direct-investing/investorline/self-directed/pricing/"
+      },
+      {
+        "label": "BMO newsroom: commission-free trades (Sep 9, 2026)",
+        "url": "https://newsroom.bmo.com/2026-09-09-BMO-Commission-Free-Stock-and-ETF-Trades-with-BMO-InvestorLine"
+      }
+    ]
+  },
+  {
+    "slug": "scotia-itrade",
+    "name": "Scotia iTRADE (for ETFs)",
+    "kind": "broker",
+    "tags": [
+      "broker",
+      "tfsa_rrsp",
+      "canadian"
+    ],
+    "pricing_model": "broker",
+    "live_source": null,
+    "commission_cad": 9.99,
+    "fee_summary": "$9.99 per online stock/ETF trade ($4.99 with 150+ trades a quarter). $0 on up to 100 trades a year with select Scotiabank accounts.",
+    "funding": "See Scotia iTRADE pricing.",
+    "limits": "Market hours only.",
+    "btc_withdrawal": "Not applicable (ETF).",
+    "self_custody": false,
+    "summary": "Big-bank broker. Better for larger, less frequent ETF buys.",
+    "website_url": "https://www.scotiaitrade.com/",
+    "sources": [
+      {
+        "label": "Scotia iTRADE pricing",
+        "url": "https://www.scotiaitrade.com/en/home/pricing.html"
+      }
+    ]
+  }
+]

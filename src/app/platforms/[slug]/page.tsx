@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getEntries, getEntry, KIND_LABEL, TAG_LABEL } from "@/lib/entries";
+import { getPrices } from "@/lib/prices";
+import { compute, rankBySats, fmtCad, fmtPct, fmtSats } from "@/lib/pricing";
+import SignupForm from "@/components/SignupForm";
+
+export const revalidate = 300;
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const e = await getEntry(slug);
+  if (!e) return { title: "Not found" };
+  const title = e.kind === "etf" ? `${e.name}: MER, fees and how to buy in Canada` : e.kind === "broker" ? `${e.name}: commissions for bitcoin ETFs` : `${e.name} fees in Canada: how many sats C$100 gets you`;
+  return { title, description: `${e.fee_summary ?? ""}`.slice(0, 155), alternates: { canonical: `/platforms/${e.slug}` } };
+}
+
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const entry = await getEntry(slug);
+  if (!entry) notFound();
+  const needsPrice = entry.kind === "exchange" || entry.kind === "app";
+  const [prices, all] = await Promise.all([needsPrice ? getPrices() : Promise.resolve(null), needsPrice ? getEntries() : Promise.resolve([])]);
+  const r = prices ? compute(entry, prices, 100, "once") : null;
+  const rw = prices && entry.recurring_spread_pct !== null ? compute(entry, prices, 100, "weekly") : null;
+  const rank = prices ? rankBySats(all, prices, 100).ranked.findIndex((x) => x.entry.slug === entry.slug) : -1;
+  const outbound = `/go/${entry.slug}`;
+
+  return (
+    <>
+      <p className="small"><Link href="/platforms">← All platforms</Link></p>
+      <section className="hero">
+        <span className="tiny muted">{KIND_LABEL[entry.kind]}</span>
+        <h1>{entry.name}</h1>
+        <p>{entry.summary}</p>
+      </section>
+      <div className="grid2">
+        <div>
+          {r && (
+            <div className="card">
+              <h3>C$100 on {entry.name} right now</h3>
+              {r.rankable ? (
+                <>
+                  <p style={{ fontSize: "1.6rem", fontWeight: 800, margin: "4px 0" }}>{fmtSats(r.sats)} sats {r.live ? <span className="badge live">Live</span> : <span className="badge est">Est.</span>}</p>
+                  <p className="small muted">{r.basis}. All-in cost about {fmtPct(r.costPct)} ({fmtCad(r.costCad)}) vs the market price.{rank >= 0 ? <> Ranked #{rank + 1} on the <Link href="/">live table</Link>.</> : null}</p>
+                  {rw && rw.rankable && <p className="small"><strong>Weekly recurring buy:</strong> {fmtSats(rw.sats)} sats per C$100 ({rw.basis.toLowerCase()}).</p>}
+                </>
+              ) : (
+                <p className="small">{r.basis}. We don&apos;t guess at unpublished spreads, so this one isn&apos;t ranked.{r.satsUpperBound ? <> Best case before the spread: {fmtSats(r.satsUpperBound)} sats.</> : null}</p>
+              )}
+            </div>
+          )}
+          <div className="card">
+            <dl className="kv">
+              <div><dt>Fees</dt><dd>{entry.fee_summary}</dd></div>
+              {entry.kind === "etf" && <div><dt>MER / management fee</dt><dd>{entry.mer_pct}% / {entry.mgmt_fee_pct}% per year ({fmtCad(entry.mer_pct ?? 0)} per C$100)</dd></div>}
+              <div><dt>Funding</dt><dd>{entry.funding}</dd></div>
+              <div><dt>Limits</dt><dd>{entry.limits}</dd></div>
+              <div><dt>Withdraw to your own wallet</dt><dd>{entry.btc_withdrawal}</dd></div>
+              <div><dt>Current promo</dt><dd>{entry.promo ? <>{entry.promo}{entry.promo_source_url ? <> (<a href={entry.promo_source_url} rel="nofollow noopener" target="_blank">source</a>)</> : null}</> : "No verified promo right now."}</dd></div>
+            </dl>
+            <p style={{ marginTop: 12 }}>{entry.tags.filter((t) => TAG_LABEL[t]).map((t) => <span key={t} className="tagpill">{TAG_LABEL[t]}</span>)}</p>
+            <p style={{ marginTop: 12 }}><a className="btn" href={outbound} rel="sponsored nofollow noopener" target="_blank">Visit {entry.name.replace(/\s*\(.*\)$/, "")} →</a></p>
+          </div>
+          <div className="card">
+            <h3>Sources</h3>
+            <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
+              {entry.sources.map((s) => <li key={s.url}><a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a></li>)}
+            </ul>
+            <p className="tiny muted" style={{ marginTop: 8 }}>Last verified {entry.last_verified}. Fees change; always check the final quote. Not financial advice. <Link href={`/report?p=${entry.slug}`}>Report a fee change</Link>.</p>
+          </div>
+        </div>
+        <aside>
+          <SignupForm source={`platform:${entry.slug}`} />
+          <div className="card"><h3>Compare</h3><p className="small muted">See how {entry.name.replace(/\s*\(.*\)$/, "")} stacks up on one-time and weekly buys.</p><Link className="btn secondary" href="/calculator">Open the calculator</Link></div>
+        </aside>
+      </div>
+    </>
+  );
+}
