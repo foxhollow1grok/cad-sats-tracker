@@ -32,3 +32,6 @@ Signups are stored in Postgres. Set `RESEND_API_KEY` + `RESEND_AUDIENCE_ID` to a
 Every outbound link goes through `/go/<slug>`, which logs a click and redirects to `referral_url` (if set) or the official site.
 
 Not financial advice.
+
+## Deploying (current setup)
+The Vercel project isn't linked to GitHub yet (the Vercel account needs a GitHub login connection first). Until then, deployments are created through the Vercel API with an install command that downloads this public repo at a specific commit from `codeload.github.com` and runs `npm ci`. Once GitHub is connected in Vercel, link the repo in Project → Settings → Git and every push/PR will deploy automatically.

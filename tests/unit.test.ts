@@ -24,7 +24,7 @@ test("spread uses recurring rate in weekly mode", () => {
   const weekly = compute(e, prices, 100, "weekly");
   assert.ok(weekly.sats! > once.sats!);
   assert.equal(Math.round(weekly.sats!), 100000);
-  assert.ok(Math.abs(weekly.yearlyCad!) < 1e-9);
+  assert.ok(Math.abs(weekly.yearlyCad! - (100 - 100 / 1.02)) < 1e-6); // only week 1 pays the spread
 });
 
 test("small-order surcharge applies under $100 only", () => {

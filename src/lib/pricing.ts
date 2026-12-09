@@ -62,7 +62,15 @@ export function compute(entry: Entry, prices: Prices, amount: number, mode: Mode
       if (fee) parts.push(`${entry.fee_pct}% fee`);
       if (surcharge) parts.push(`$${surcharge} small-order surcharge`);
       let basis = parts.join(" + ");
-      if (useRecurring) basis += " (recurring-buy rate after week 1)";
+      if (useRecurring) {
+        // First week's buy still pays the regular spread; the other 51 get the recurring rate.
+        basis += ` (recurring rate; first week at ${entry.spread_pct}%)`;
+        const firstPrice = mid * (1 + (entry.spread_pct ?? 0) / 100);
+        const firstCost = amount - (net / firstPrice) * mid;
+        const r = finish((net / price) * SATS, basis[0].toUpperCase() + basis.slice(1), { estimate: true });
+        if (r.yearlyCad !== null && r.costCad !== null) r.yearlyCad = r.costCad * 51 + firstCost;
+        return r;
+      }
       else if (entry.pricing_model === "spread_est") basis += " (spread not published; using provider's own example)";
       else if (entry.spread_low_pct !== null) basis += ` (top of published ${entry.spread_low_pct}–${entry.spread_pct}% range)`;
       return finish((net / price) * SATS, basis[0].toUpperCase() + basis.slice(1), { estimate: true });
