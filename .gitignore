@@ -43,3 +43,5 @@ next-env.d.ts
 
 !.env.example
 *.tsbuildinfo
+newsletter/*.html
+newsletter/*.txt

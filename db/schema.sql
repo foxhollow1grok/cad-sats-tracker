@@ -110,3 +110,26 @@ CREATE TABLE IF NOT EXISTS price_snapshots (
   last NUMERIC,
   fetched_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+CREATE TABLE IF NOT EXISTS newsletter_issues (
+  id SERIAL PRIMARY KEY,
+  issue_key TEXT NOT NULL UNIQUE,
+  subject TEXT NOT NULL,
+  preheader TEXT,
+  html TEXT NOT NULL,
+  text_body TEXT NOT NULL,
+  data JSONB,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS newsletter_sends (
+  id SERIAL PRIMARY KEY,
+  issue_key TEXT NOT NULL,
+  mode TEXT NOT NULL CHECK (mode IN ('dry-run','test','audience')),
+  recipient TEXT,
+  status TEXT NOT NULL,
+  provider_id TEXT,
+  detail TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);

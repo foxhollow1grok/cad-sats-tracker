@@ -9,7 +9,9 @@
     "lint": "eslint",
     "test": "node --import tsx --test tests/*.test.ts",
     "db:setup": "node scripts/db-setup.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "newsletter:dry": "node scripts/newsletter.mjs dry-run",
+    "newsletter:test": "node scripts/newsletter.mjs test"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
