@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "How we calculate", description: "How CAD Sats Tracker turns live prices and published fees into sats per C$100.", alternates: { canonical: "/methodology" } };
+export const metadata: Metadata = { title: "How we calculate", description: "How Satsquatch turns live prices and published fees into sats per C$100.", alternates: { canonical: "/methodology" } };
 
 export default function Page() {
   return (

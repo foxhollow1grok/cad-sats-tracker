@@ -4,7 +4,7 @@ import AjaxForm from "@/components/AjaxForm";
 import { SPONSOR_PRICE_CAD } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Sponsor CAD Sats Tracker", description: "Reach Canadians who are actively comparing where to buy bitcoin. One sponsor a week, site plus newsletter.", alternates: { canonical: "/sponsor" } };
+export const metadata: Metadata = { title: "Sponsor Satsquatch", description: "Reach Canadians who are actively comparing where to buy bitcoin. One sponsor a week, site plus newsletter.", alternates: { canonical: "/sponsor" } };
 
 export default async function Page() {
   const [pv30, pvAll, subs, clicks, since, weeks] = await Promise.all([
@@ -19,7 +19,7 @@ export default async function Page() {
   return (
     <>
       <section className="hero">
-        <h1>Sponsor CAD Sats Tracker</h1>
+        <h1>Sponsor Satsquatch</h1>
         <p>One sponsor per week, shown in the bar at the top of every page and in the Monday email. Starting at <strong>C${SPONSOR_PRICE_CAD}/week</strong>.</p>
       </section>
       <h2>Real numbers (live from our database)</h2>

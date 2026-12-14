@@ -2,7 +2,7 @@ import { q, hasDb, logError } from "./db";
 import type { Prices, Quote } from "./types";
 
 const UA = { "User-Agent": "cad-sats-tracker/1.0 (+https://github.com/foxhollow1grok/cad-sats-tracker)" };
-const OPTS = { headers: UA, next: { revalidate: 60 } } as const;
+const OPTS = { headers: UA, cache: "no-store" } as const; // never serve a cached upstream body: Next's data cache is stale-while-revalidate and can hand back old quotes on serverless
 
 async function kraken(): Promise<Quote> {
   const r = await fetch("https://api.kraken.com/0/public/Ticker?pair=XBTCAD", OPTS);
@@ -23,7 +23,7 @@ async function ndax(): Promise<Quote> {
 async function bullbitcoin(): Promise<Quote> {
   const body = (from: string, to: string) => JSON.stringify({ jsonrpc: "2.0", id: "1", method: "getUserRate", params: { element: { fromCurrency: from, toCurrency: to } } });
   const call = async (from: string, to: string) => {
-    const r = await fetch("https://www.bullbitcoin.com/api/price", { method: "POST", headers: { ...UA, "content-type": "application/json" }, body: body(from, to), next: { revalidate: 60 } });
+    const r = await fetch("https://www.bullbitcoin.com/api/price", { method: "POST", headers: { ...UA, "content-type": "application/json" }, body: body(from, to), cache: "no-store" });
     const j = await r.json();
     const el = j.result?.element;
     if (!el?.price) throw new Error("bullbitcoin: bad payload");
@@ -49,7 +49,17 @@ function median(xs: number[]) {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
 
-export async function getPrices(): Promise<Prices> {
+// Short in-process memo (15s) so a busy page can't hammer the exchanges; far shorter than the old 60s SWR cache.
+let memo: { at: number; p: Promise<Prices> } | null = null;
+export function getPrices(): Promise<Prices> {
+  if (memo && Date.now() - memo.at < 15_000) return memo.p;
+  const p = loadPrices();
+  memo = { at: Date.now(), p };
+  p.catch(() => { if (memo?.p === p) memo = null; });
+  return p;
+}
+
+async function loadPrices(): Promise<Prices> {
   const quotes: Record<string, Quote> = {};
   const results = await Promise.allSettled(Object.entries(SOURCES).map(async ([k, fn]) => [k, await fn()] as const));
   for (const r of results) if (r.status === "fulfilled") quotes[r.value[0]] = r.value[1];

@@ -1,4 +1,4 @@
-// Monday newsletter: "The Monday sats report".
+// Monday newsletter: "The Satsquatch Monday report".
 // Builds the issue from the same live data as the home page, stores it in newsletter_issues,
 // and sends it through Resend under strict guards (see guardSend).
 import { q, hasDb } from "./db";
@@ -9,7 +9,7 @@ import type { Entry } from "./types";
 
 export const PUBLIC_SITE = "https://cad-sats-tracker.vercel.app";
 export const TEST_RECIPIENT = "foxhollow@mail.grokbot.com"; // only address the Resend test sender can deliver to
-export const TEST_SENDER = "CAD Sats Tracker <onboarding@resend.dev>";
+export const TEST_SENDER = "Satsquatch <onboarding@resend.dev>";
 
 export interface IssueRow { name: string; slug: string; sats: string; cost: string; basis: string; live: boolean; referral: boolean; yearly?: string }
 export interface IssueData {
@@ -111,8 +111,8 @@ export async function buildIssue(issueKey = torontoMondayKey()): Promise<{ data:
   };
 
   const subject = data.oneTimeBest
-    ? `Monday sats report: ${data.oneTimeBest.name} gets you the most for C$100 (${data.oneTimeBest.sats} sats)`
-    : `Monday sats report: ${data.dateLabel}`;
+    ? `Satsquatch Monday report: ${data.oneTimeBest.name} gets you the most for C$100 (${data.oneTimeBest.sats} sats)`
+    : `Satsquatch Monday report: ${data.dateLabel}`;
   const preheader = data.btcCad ? `1 BTC ≈ ${fmtCad(data.btcCad, 0)}. Where C$100 buys the most sats in Canada this week.` : "Where C$100 buys the most sats in Canada this week.";
   return { data, subject, preheader, html: renderHtml(data, preheader), text: renderText(data) };
 }
@@ -135,14 +135,14 @@ function table(rows: IssueRow[], head: string) {
 export function renderHtml(d: IssueData, preheader: string): string {
   const best = d.oneTimeBest;
   const bestLinks = d.oneTime.slice(0, 3);
-  return `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc("The Monday sats report")}</title></head>
+  return `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc("The Satsquatch Monday report")}</title></head>
 <body style="margin:0;padding:0;background:#fbfaf7;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#16181d">
 <div style="display:none;max-height:0;overflow:hidden">${esc(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #e6e3dc;border-radius:12px">
-<tr><td style="background:#16181d;padding:14px 20px;border-radius:12px 12px 0 0;color:#fff;font-weight:800;font-size:18px"><span style="display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#f7931a;margin-right:8px">₿</span>CAD Sats Tracker</td></tr>
+<tr><td style="background:#16181d;padding:14px 20px;border-radius:12px 12px 0 0;color:#fff;font-weight:800;font-size:18px"><span style="display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#f7931a;margin-right:8px">🦶</span>Satsquatch <span style="font-weight:400;font-size:12px;color:#ffd39b;margin-left:6px">Track down the cheapest bitcoin in Canada</span></td></tr>
 <tr><td style="padding:20px">
-  <p style="margin:0;color:#5d6470;font-size:13px">The Monday sats report · ${esc(d.dateLabel)}</p>
+  <p style="margin:0;color:#5d6470;font-size:13px">The Satsquatch Monday report · ${esc(d.dateLabel)}</p>
   <h1 style="margin:6px 0 8px;font-size:24px;line-height:1.2">${best ? `Best price this week: ${esc(best.name)}` : "This week's bitcoin buy costs in CAD"}</h1>
   ${best ? `<p style="margin:0 0 6px;font-size:16px">C$100 gets you <strong>${best.sats} sats</strong> on ${esc(best.name)} (all-in cost ${best.cost} vs the market price).</p>` : ""}
   ${d.btcCad ? `<p style="margin:0;display:inline-block;background:#fff3e2;color:#9a5200;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600">1 BTC ≈ ${fmtCad(d.btcCad, 0)}</p>` : ""}
@@ -182,7 +182,7 @@ export function renderHtml(d: IssueData, preheader: string): string {
 
 export function renderText(d: IssueData): string {
   const lines: string[] = [];
-  lines.push(`CAD Sats Tracker — The Monday sats report — ${d.dateLabel}`, "");
+  lines.push(`🦶 Satsquatch — The Monday report — ${d.dateLabel}`, "");
   if (d.oneTimeBest) lines.push(`Best price this week: ${d.oneTimeBest.name}, ${d.oneTimeBest.sats} sats for C$100 (cost ${d.oneTimeBest.cost}).`);
   if (d.btcCad) lines.push(`1 BTC ≈ ${fmtCad(d.btcCad, 0)}`);
   lines.push("", "C$100, one-time buy:");

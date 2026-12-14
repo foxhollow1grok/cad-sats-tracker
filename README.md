@@ -1,4 +1,6 @@
-# CAD Sats Tracker
+# Satsquatch (formerly CAD Sats Tracker)
+
+Track down the cheapest bitcoin in Canada.
 
 How many sats does C$100 actually get you in Canada? A live comparison of Canadian bitcoin platforms and spot bitcoin ETFs, fees and spreads included.
 

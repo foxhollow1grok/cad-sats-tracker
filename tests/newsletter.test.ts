@@ -18,7 +18,7 @@ test("test sends are only allowed to the owner test address", async () => {
 test("audience sends are blocked when no verified domain exists", async () => {
   process.env.RESEND_API_KEY = "re_test_dummy";
   process.env.NEWSLETTER_AUDIENCE_SENDS_ENABLED = "true";
-  process.env.NEWSLETTER_FROM = "CAD Sats Tracker <hello@cadsats.com>";
+  process.env.NEWSLETTER_FROM = "Satsquatch <hello@satsquatch.ca>";
   mockDomains([]);
   const g = await guardSend("audience", { confirm: "SEND TO AUDIENCE" });
   assert.equal(g.allowed, false);
@@ -27,14 +27,14 @@ test("audience sends are blocked when no verified domain exists", async () => {
 
 test("audience sends are blocked without flag or confirmation even with verified domain", async () => {
   process.env.RESEND_API_KEY = "re_test_dummy";
-  mockDomains([{ name: "cadsats.com", status: "verified" }]);
+  mockDomains([{ name: "satsquatch.ca", status: "verified" }]);
   delete process.env.NEWSLETTER_AUDIENCE_SENDS_ENABLED;
   const g = await guardSend("audience", { confirm: "SEND TO AUDIENCE" });
   assert.equal(g.allowed, false);
   process.env.NEWSLETTER_AUDIENCE_SENDS_ENABLED = "true";
   assert.equal((await guardSend("audience")).allowed, false);
   assert.equal((await guardSend("audience", { confirm: "SEND TO AUDIENCE" })).allowed, true);
-  process.env.NEWSLETTER_FROM = "CAD Sats Tracker <onboarding@resend.dev>";
+  process.env.NEWSLETTER_FROM = "Satsquatch <onboarding@resend.dev>";
   assert.equal((await guardSend("audience", { confirm: "SEND TO AUDIENCE" })).allowed, false);
   globalThis.fetch = realFetch;
 });

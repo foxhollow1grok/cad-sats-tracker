@@ -30,6 +30,7 @@ export default async function Home() {
     <>
       <section className="hero">
         <h1>How many sats does C$100 get you right now?</h1>
+        <p className="tagline">Track down the cheapest bitcoin in Canada.</p>
         <p>Live from Canadian platforms, with fees and spreads included.{best ? <> Right now <strong>{best.entry.name}</strong> gets you the most: <strong>{fmtSats(best.sats)} sats</strong>.</> : null}</p>
         {prices.mid && <span className="pricechip">1 BTC ≈ {fmtCad(prices.mid, 0)} · updated {torontoTime(prices.fetchedAt)}</span>}
       </section>
