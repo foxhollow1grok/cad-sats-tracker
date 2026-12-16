@@ -3,7 +3,7 @@ import Link from "next/link";
 import "./globals.css";
 import SponsorBar from "@/components/SponsorBar";
 import Beacon from "@/components/Beacon";
-import { SITE_NAME, SITE_URL, SITE_MARK, TAGLINE } from "@/lib/site";
+import { SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -23,7 +23,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SponsorBar />
         <header className="header">
           <div className="wrap">
-            <Link href="/" className="brand"><span className="dot" aria-hidden="true">{SITE_MARK}</span>{SITE_NAME}</Link>
+            <Link href="/" className="brand" aria-label={SITE_NAME + " home"}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="brand-logo" src="/brand/satsquatch-lockup.svg" alt={SITE_NAME} width={541} height={128} />
+            </Link>
             <nav className="nav" aria-label="Main">
               <Link href="/calculator">Calculator</Link>
               <Link href="/platforms">Platforms</Link>
@@ -34,6 +37,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main><div className="wrap">{children}</div></main>
         <footer className="footer">
           <div className="wrap">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <a href="/" className="footer-logo" aria-label={SITE_NAME + " home"}><img src="/brand/satsquatch-lockup.svg" alt={SITE_NAME} width={541} height={128} /></a>
             <div className="links">
               <Link href="/methodology">How we calculate</Link>
               <Link href="/report">Report a fee change</Link>
