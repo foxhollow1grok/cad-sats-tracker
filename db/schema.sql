@@ -133,3 +133,6 @@ CREATE TABLE IF NOT EXISTS newsletter_sends (
   detail TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- CASL one-click unsubscribe: signups.status = 'unsubscribed' when a subscriber opts out.
+ALTER TABLE signups ADD COLUMN IF NOT EXISTS unsubscribed_at TIMESTAMPTZ;

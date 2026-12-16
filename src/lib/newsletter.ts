@@ -6,8 +6,9 @@ import { getEntries } from "./entries";
 import { getPrices } from "./prices";
 import { rankAll, rankBySats, fmtCad, fmtPct, fmtSats, type Result } from "./pricing";
 import type { Entry } from "./types";
+import { postalAddress } from "./unsubscribe";
 
-export const PUBLIC_SITE = "https://cad-sats-tracker.vercel.app";
+export const PUBLIC_SITE = "https://satsquatch.ca"; // canonical domain (cad-sats-tracker.vercel.app still serves the site)
 export const TEST_RECIPIENT = "foxhollow@mail.grokbot.com"; // only address the Resend test sender can deliver to
 export const TEST_SENDER = "Satsquatch <onboarding@resend.dev>";
 
@@ -132,7 +133,23 @@ function table(rows: IssueRow[], head: string) {
 </table>`;
 }
 
-export function renderHtml(d: IssueData, preheader: string): string {
+export interface RenderOptions {
+  /** Per-subscriber signed unsubscribe URL. Omitted in previews/dry runs (a generic "reply unsubscribe" line is shown instead). */
+  unsubscribeUrl?: string;
+}
+
+function footerHtml(o: RenderOptions): string {
+  const addr = postalAddress();
+  const unsub = o.unsubscribeUrl
+    ? `<a href="${esc(o.unsubscribeUrl)}" style="color:#5d6470">Unsubscribe in one click</a>`
+    : `To unsubscribe, reply with "unsubscribe".`;
+  return `<strong>Not financial advice.</strong> Prices move every second and platforms change fees. Check the final quote before you buy.<br>
+  You're getting this because you signed up at <a href="${PUBLIC_SITE}" style="color:#5d6470">satsquatch.ca</a>. ${unsub}${addr ? `<br>
+  ${esc(SITE_POSTAL_PREFIX)}${esc(addr)}` : ""}`;
+}
+const SITE_POSTAL_PREFIX = "Satsquatch · ";
+
+export function renderHtml(d: IssueData, preheader: string, o: RenderOptions = {}): string {
   const best = d.oneTimeBest;
   const bestLinks = d.oneTime.slice(0, 3);
   return `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc("The Satsquatch Monday report")}</title></head>
@@ -174,13 +191,12 @@ export function renderHtml(d: IssueData, preheader: string): string {
   ${d.unranked.length ? `<p style="margin:14px 0 0;font-size:12px;color:#5d6470">Not ranked (spread not published): ${d.unranked.map((u) => `<a href="${PUBLIC_SITE}/platforms/${u.slug}" style="color:#5d6470">${esc(u.name)}</a>`).join(", ")}.</p>` : ""}
 </td></tr>
 <tr><td style="padding:14px 20px;border-top:1px solid #e6e3dc;font-size:11px;color:#5d6470;line-height:1.5">
-  <strong>Not financial advice.</strong> Prices move every second and platforms change fees. Check the final quote before you buy.<br>
-  You're getting this because you signed up at <a href="${PUBLIC_SITE}" style="color:#5d6470">cad-sats-tracker.vercel.app</a>. To unsubscribe, just reply with "unsubscribe".
+  ${footerHtml(o)}
 </td></tr>
 </table></td></tr></table></body></html>`;
 }
 
-export function renderText(d: IssueData): string {
+export function renderText(d: IssueData, o: RenderOptions = {}): string {
   const lines: string[] = [];
   lines.push(`🦶 Satsquatch — The Monday report — ${d.dateLabel}`, "");
   if (d.oneTimeBest) lines.push(`Best price this week: ${d.oneTimeBest.name}, ${d.oneTimeBest.sats} sats for C$100 (cost ${d.oneTimeBest.cost}).`);
@@ -194,7 +210,10 @@ export function renderText(d: IssueData): string {
   lines.push("", "Bitcoin ETFs: " + d.etfs.map((e) => `${e.ticker} MER ${e.mer}%`).join(" · "));
   lines.push("", "Where to buy" + (d.referralCount ? " (links marked referral may earn us a commission):" : " (official site links, no referral links yet):"));
   d.oneTime.slice(0, 3).forEach((r) => lines.push(`- ${r.name} [${linkLabel(r)}]: ${go(r.slug)}`));
-  lines.push("", `Calculator: ${PUBLIC_SITE}/calculator`, "", "Not financial advice.", 'To unsubscribe, reply with "unsubscribe".');
+  lines.push("", `Calculator: ${PUBLIC_SITE}/calculator`, "", "Not financial advice.");
+  lines.push(o.unsubscribeUrl ? `Unsubscribe in one click: ${o.unsubscribeUrl}` : 'To unsubscribe, reply with "unsubscribe".');
+  const addr = postalAddress();
+  if (addr) lines.push(`${SITE_POSTAL_PREFIX}${addr}`);
   return lines.join("\n");
 }
 

@@ -8,7 +8,13 @@ export async function POST(req: Request) {
     if (str(body.website)) return Response.json({ ok: true }); // honeypot
     const chk = checkEmail(body.email);
     if (!chk.ok) return Response.json({ ok: false, error: chk.error }, { status: 400 });
-    const rows = await q("INSERT INTO signups (email, source) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING RETURNING id", [chk.email, str(body.source, 100)]);
+    // New signup, or someone who unsubscribed earlier and is explicitly signing up again (re-activates them).
+    const rows = await q(
+      `INSERT INTO signups (email, source) VALUES ($1, $2)
+       ON CONFLICT (email) DO UPDATE SET status = 'active', unsubscribed_at = NULL WHERE signups.status = 'unsubscribed'
+       RETURNING id`,
+      [chk.email, str(body.source, 100)]
+    );
     if (rows.length) {
       const p = emailProvider();
       if (p.name !== "db-only") {

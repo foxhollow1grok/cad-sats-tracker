@@ -18,7 +18,14 @@ const resend = (apiKey: string, audienceId: string): EmailProvider => ({
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({ email, unsubscribed: false }),
     });
-    return r.ok ? { ok: true } : { ok: false, error: `resend ${r.status}` };
+    if (r.ok) return { ok: true };
+    // Contact already exists (e.g. they unsubscribed earlier and signed up again): make sure it is marked subscribed.
+    const u = await fetch(`https://api.resend.com/audiences/${audienceId}/contacts/${encodeURIComponent(email)}`, {
+      method: "PATCH",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ unsubscribed: false }),
+    });
+    return u.ok ? { ok: true } : { ok: false, error: `resend ${r.status}/${u.status}` };
   },
 });
 
