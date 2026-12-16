@@ -1,7 +1,7 @@
 // Monday newsletter CLI.
 //   node scripts/newsletter.mjs dry-run                 build + save the issue, write newsletter/<issue>.html/.txt (never sends)
 //   node scripts/newsletter.mjs test                    send ONE test issue to the test recipient (owner inbox) via the deployed admin endpoint
-//   node scripts/newsletter.mjs audience --confirm "SEND TO AUDIENCE"   guarded; blocked until a verified domain exists
+//   node scripts/newsletter.mjs audience --confirm "SEND TO AUDIENCE"   guarded; sends to active subscribers only when ALL guards pass (currently off)
 // Options: --base https://cad-sats-tracker.vercel.app (default), --local (build locally against DATABASE_URL instead of calling the site), --issue YYYY-MM-DD
 // Reads ADMIN_TOKEN / DATABASE_URL from env, falling back to /home/box/agent-data/secrets/cad-sats-tracker.env (parsed with node, not `source`).
 import fs from "node:fs";
