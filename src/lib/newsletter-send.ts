@@ -6,7 +6,9 @@
 //      1. Resend reports at least one verified domain (checked live via GET /domains),
 //      2. NEWSLETTER_FROM is set on that verified domain (not @resend.dev),
 //      3. env NEWSLETTER_AUDIENCE_SENDS_ENABLED === "true",
-//      4. the request carries confirm === "SEND TO AUDIENCE".
+//      4. the request carries confirm === "SEND TO AUDIENCE",
+//      5. NEWSLETTER_POSTAL_ADDRESS is non-empty (CASL mailing address).
+//    When allowed, the route calls sendIssueToAudience() in ./newsletter-audience.
 import { TEST_RECIPIENT, TEST_SENDER } from "./newsletter";
 
 export type SendMode = "dry-run" | "test" | "audience";
@@ -59,6 +61,7 @@ export async function guardSend(mode: SendMode, opts: { to?: string; confirm?: s
   else if (!domains.includes(fromDomain) && !fromOnVerifiedDomain(from, domains)) reasons.push(`NEWSLETTER_FROM domain ${fromDomain} is not verified in Resend`);
   if (process.env.NEWSLETTER_AUDIENCE_SENDS_ENABLED !== "true") reasons.push("NEWSLETTER_AUDIENCE_SENDS_ENABLED is not 'true'");
   if (opts.confirm !== "SEND TO AUDIENCE") reasons.push('missing confirm: "SEND TO AUDIENCE"');
+  if (!(process.env.NEWSLETTER_POSTAL_ADDRESS || "").trim()) reasons.push("NEWSLETTER_POSTAL_ADDRESS is empty (CASL requires the sender's mailing address in every issue)");
   return { allowed: reasons.length === 0, reasons, sender: from || TEST_SENDER, verifiedDomains: domains };
 }
 

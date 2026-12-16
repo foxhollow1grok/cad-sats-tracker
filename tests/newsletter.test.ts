@@ -33,7 +33,13 @@ test("audience sends are blocked without flag or confirmation even with verified
   assert.equal(g.allowed, false);
   process.env.NEWSLETTER_AUDIENCE_SENDS_ENABLED = "true";
   assert.equal((await guardSend("audience")).allowed, false);
+  delete process.env.NEWSLETTER_POSTAL_ADDRESS;
+  const noAddr = await guardSend("audience", { confirm: "SEND TO AUDIENCE" });
+  assert.equal(noAddr.allowed, false);
+  assert.ok(noAddr.reasons.some((r) => r.includes("NEWSLETTER_POSTAL_ADDRESS")));
+  process.env.NEWSLETTER_POSTAL_ADDRESS = "PO Box 1, Example City";
   assert.equal((await guardSend("audience", { confirm: "SEND TO AUDIENCE" })).allowed, true);
+  delete process.env.NEWSLETTER_POSTAL_ADDRESS;
   process.env.NEWSLETTER_FROM = "Satsquatch <onboarding@resend.dev>";
   assert.equal((await guardSend("audience", { confirm: "SEND TO AUDIENCE" })).allowed, false);
   globalThis.fetch = realFetch;

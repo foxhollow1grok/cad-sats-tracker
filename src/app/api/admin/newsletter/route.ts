@@ -1,6 +1,7 @@
 import { isAdmin, unauthorized } from "@/lib/admin";
 import { buildIssue, saveIssue, logSend, renderHtml, renderText, TEST_RECIPIENT } from "@/lib/newsletter";
-import { signupIdForEmail, unsubscribeUrl, listUnsubscribeHeaders, activeSubscriberEmails } from "@/lib/unsubscribe";
+import { signupIdForEmail, unsubscribeUrl, listUnsubscribeHeaders } from "@/lib/unsubscribe";
+import { sendIssueToAudience } from "@/lib/newsletter-audience";
 import { guardSend, sendViaResend, resendEmailStatus, type SendMode } from "@/lib/newsletter-send";
 
 export const dynamic = "force-dynamic";
@@ -62,10 +63,16 @@ export async function POST(req: Request) {
     await logSend(key, mode, "audience", "blocked", null, g.reasons.join("; "));
     return Response.json({ ok: false, mode, sent: false, blocked: g.reasons }, { status: 403 });
   }
-  // Guard passed (verified domain + flag + confirmation). Broadcast sending is intentionally not wired yet.
-  // When it is wired: send only to activeSubscriberEmails() (status = 'active'), render each copy with
-  // unsubscribeUrl(signup.id), and attach listUnsubscribeHeaders(...) per recipient.
-  const recipients = await activeSubscriberEmails().catch(() => null);
-  await logSend(key, mode, "audience", "not-implemented", null, "guard passed but broadcast sending is not wired yet");
-  return Response.json({ ok: false, mode, sent: false, active_recipients: recipients?.length ?? null, note: "Audience guards passed, but broadcast sending is not wired up yet. Nothing was sent." }, { status: 501 });
+  // Guard passed (verified domain + NEWSLETTER_FROM + flag + confirmation + postal address).
+  // Sends to active subscribers only, personalized unsubscribe link + List-Unsubscribe headers each,
+  // via the Resend batch API, idempotent per (issue, subscriber). See src/lib/newsletter-audience.ts.
+  try {
+    const result = await sendIssueToAudience(issue, g.sender);
+    await logSend(key, mode, "audience", result.ok ? (result.remaining ? "partial" : "sent") : "error", null, JSON.stringify({ ...result, errors: result.errors.slice(0, 5) }));
+    return Response.json({ mode, from: g.sender, ...result }, { status: result.ok ? 200 : 502 });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    await logSend(key, mode, "audience", "error", null, msg);
+    return Response.json({ ok: false, mode, sent: 0, error: msg }, { status: 500 });
+  }
 }

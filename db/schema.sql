@@ -136,3 +136,17 @@ CREATE TABLE IF NOT EXISTS newsletter_sends (
 
 -- CASL one-click unsubscribe: signups.status = 'unsubscribed' when a subscriber opts out.
 ALTER TABLE signups ADD COLUMN IF NOT EXISTS unsubscribed_at TIMESTAMPTZ;
+
+-- Audience sends: one row per (issue, subscriber). status: pending -> claimed -> sent | failed (retryable) | unknown (never auto-retried) | skipped.
+CREATE TABLE IF NOT EXISTS newsletter_recipient_sends (
+  issue_key TEXT NOT NULL,
+  signup_id INTEGER NOT NULL,
+  email TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','claimed','sent','failed','unknown','skipped')),
+  provider_id TEXT,
+  detail TEXT,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (issue_key, signup_id)
+);
