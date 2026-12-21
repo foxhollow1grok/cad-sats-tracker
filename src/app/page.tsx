@@ -6,7 +6,7 @@ import SatsTable from "@/components/SatsTable";
 import SignupForm from "@/components/SignupForm";
 import { logError } from "@/lib/db";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 function torontoTime(iso: string) {
   return new Date(iso).toLocaleString("en-CA", { timeZone: "America/Toronto", hour: "numeric", minute: "2-digit", month: "short", day: "numeric" }) + " ET";
