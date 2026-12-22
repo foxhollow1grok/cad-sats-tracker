@@ -31,7 +31,7 @@ export default function Calculator({ entries, prices }: { entries: Entry[]; pric
       </div>
 
       <div className="card" style={{ padding: "6px 10px" }}>
-        <table className="table">
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Scrollable table"><table className="table">
           <thead><tr><th className="rank">#</th><th>Platform</th><th className="num">Sats / buy</th><th className="num">Fees / yr</th></tr></thead>
           <tbody>
             {ranked.map((r, i) => (
@@ -47,7 +47,7 @@ export default function Calculator({ entries, prices }: { entries: Entry[]; pric
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       {unranked.length > 0 && (

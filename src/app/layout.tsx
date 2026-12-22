@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import localFont from "next/font/local";
 import "./globals.css";
 import SponsorBar from "@/components/SponsorBar";
 import Beacon from "@/components/Beacon";
 import { SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
+
+const archivo = localFont({ src: "../fonts/ArchivoBlack-Regular.ttf", weight: "400", variable: "--font-display", display: "swap" });
+const barlow = localFont({ src: "../fonts/BarlowCondensed-Bold.ttf", weight: "700", variable: "--font-cond", display: "swap" });
+const inter = localFont({ src: "../fonts/Inter-Variable.ttf", weight: "100 900", variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -14,18 +19,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f7931a" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0D0F0F" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-CA">
+    <html lang="en-CA" className={`${archivo.variable} ${barlow.variable} ${inter.variable}`}>
       <body>
         <SponsorBar />
         <header className="header">
           <div className="wrap">
             <Link href="/" className="brand" aria-label={SITE_NAME + " home"}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="brand-logo" src="/brand/satsquatch-lockup.svg" alt={SITE_NAME} width={541} height={128} />
+              <img className="brand-logo" src="/brand/satsquatch-lockup-dark.svg" alt={SITE_NAME} width={541} height={128} />
             </Link>
             <nav className="nav" aria-label="Main">
               <Link href="/calculator">Calculator</Link>
@@ -38,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="footer">
           <div className="wrap">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <Link href="/" className="footer-logo" aria-label={SITE_NAME + " home"}><img src="/brand/satsquatch-lockup.svg" alt={SITE_NAME} width={541} height={128} /></Link>
+            <Link href="/" className="footer-logo" aria-label={SITE_NAME + " home"}><img src="/brand/satsquatch-lockup-dark.svg" alt={SITE_NAME} width={541} height={128} /></Link>
             <div className="links">
               <Link href="/methodology">How we calculate</Link>
               <Link href="/report">Report a fee change</Link>

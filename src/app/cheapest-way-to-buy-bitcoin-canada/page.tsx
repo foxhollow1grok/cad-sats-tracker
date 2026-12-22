@@ -99,7 +99,7 @@ export default async function Page() {
           {best ? <>Right now, the cheapest way to buy bitcoin in Canada for a one-time C$100 buy is <strong>{best.entry.name}</strong>, which gets you <strong>{fmtSats(best.sats)} sats</strong> after fees and spreads.</> : <>Live ranking of Canadian bitcoin platforms by how many sats your dollars actually buy.</>}
           {bestWeekly && best && bestWeekly.entry.slug !== best.entry.slug ? <> If you buy every week, <strong>{bestWeekly.entry.name}</strong> currently costs least over a year.</> : null}
         </p>
-        {prices.mid && <span className="pricechip">1 BTC ≈ {fmtCad(prices.mid, 0)} · updated {torontoTime(prices.fetchedAt)}</span>}
+        {prices.mid && <span className="pricechip"><span>1 BTC ≈ {fmtCad(prices.mid, 0)}</span><span className="upd">· updated {torontoTime(prices.fetchedAt)}</span></span>}
       </section>
 
       <div className="grid2">

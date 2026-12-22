@@ -44,11 +44,19 @@ export default async function Home() {
     <>
       <JsonLd data={ld} />
       <section className="hero">
+        <p className="eyebrow">Canadian bitcoin field guide · The hunt</p>
         <h1>How many sats does C$100 get you right now?</h1>
         <p className="tagline">Track down the cheapest bitcoin in Canada.</p>
         <p>Live from Canadian platforms, with fees and spreads included.{best ? <> Right now <strong>{best.entry.name}</strong> gets you the most: <strong>{fmtSats(best.sats)} sats</strong>.</> : null}</p>
-        {prices.mid && <span className="pricechip">1 BTC ≈ {fmtCad(prices.mid, 0)} · updated {torontoTime(prices.fetchedAt)}</span>}
+        {prices.mid && <span className="pricechip"><span>1 BTC ≈ {fmtCad(prices.mid, 0)}</span><span className="upd">· updated {torontoTime(prices.fetchedAt)}</span></span>}
       </section>
+
+      {best && (
+        <div className="hunt-strip">
+          <span className="k">◉ Tracked down</span>
+          <span>Most sats for C$100 right now: <b>{best.entry.name}</b> · <b>{fmtSats(best.sats)} sats</b></span>
+        </div>
+      )}
 
       <div className="grid2">
         <div>

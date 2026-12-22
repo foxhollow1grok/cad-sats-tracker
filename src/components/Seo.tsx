@@ -7,7 +7,7 @@ export function JsonLd({ data }: { data: JsonLdObject }) {
 
 export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="small" style={{ margin: "4px 0 8px" }}>
+    <nav aria-label="Breadcrumb" className="small breadcrumbs" style={{ margin: "4px 0 8px" }}>
       <ol style={{ listStyle: "none", display: "flex", flexWrap: "wrap", gap: 6, padding: 0, margin: 0 }}>
         {crumbs.map((c, i) => (
           <li key={c.path}>

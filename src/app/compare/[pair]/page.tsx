@@ -95,7 +95,7 @@ export default async function Page({ params }: { params: Promise<{ pair: string 
             : w100 === "tie" ? <>Right now, a one-time C$100 buy gets you about the same on both.</> : null}
           {(wWeek === "a" || wWeek === "b") && <> For C$100 every week over a year, <strong>{name(wWeek)}</strong> costs less in fees and spreads.</>}
         </p>
-        {prices.mid && <span className="pricechip">1 BTC ≈ {fmtCad(prices.mid, 0)} · updated {torontoTime(prices.fetchedAt)}</span>}
+        {prices.mid && <span className="pricechip"><span>1 BTC ≈ {fmtCad(prices.mid, 0)}</span><span className="upd">· updated {torontoTime(prices.fetchedAt)}</span></span>}
       </section>
 
       <div className="grid2">
