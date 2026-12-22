@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageOg } from "@/lib/og";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "How we calculate", description: "How Satsquatch turns live prices and published fees into sats per C$100.", alternates: { canonical: "/methodology" }, ...pageOg("How we calculate", "How Satsquatch turns live prices and published fees into sats per C$100.", "/methodology") };
+export const metadata: Metadata = { title: "How we calculate", description: "How Satsquatch turns live prices and published fees into sats per C$100: the market price, live vs estimated rows, unranked platforms, and ETFs.", alternates: { canonical: "/methodology" }, ...pageOg("How we calculate", "How Satsquatch turns live prices and published fees into sats per C$100: the market price, live vs estimated rows, unranked platforms, and ETFs.", "/methodology") };
 
 export default function Page() {
   return (

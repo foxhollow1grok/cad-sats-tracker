@@ -9,6 +9,7 @@ import { CHEAPEST_PATH, comparePath, comparisonsFor } from "@/lib/comparisons";
 import { breadcrumbLd, faqLd, graphLd, type Faq } from "@/lib/jsonld";
 import { pageOg } from "@/lib/og";
 import { Breadcrumbs, FaqSection, JsonLd } from "@/components/Seo";
+import { platformDescription } from "@/lib/seo-description";
 
 export const revalidate = 300;
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const e = await getEntry(slug);
   if (!e) return { title: "Not found" };
   const title = e.kind === "etf" ? `${e.name}: MER, fees and how to buy in Canada` : e.kind === "broker" ? `${e.name}: commissions for bitcoin ETFs` : `${e.name} fees in Canada: how many sats C$100 gets you`;
-  const description = `${e.fee_summary ?? ""}`.slice(0, 155);
+  const description = platformDescription(e);
   const path = `/platforms/${e.slug}`;
   return { title, description, alternates: { canonical: path }, ...pageOg(title, description, path) };
 }

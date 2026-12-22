@@ -49,8 +49,12 @@ test("newsletter footer has the signed one-click link, new domain, and no invent
   const text = renderText(data, { unsubscribeUrl: url });
   assert.ok(text.includes(url));
   assert.ok(!/Woodbridge|Blvd/i.test(html + text));
-  // preview without a link falls back to reply-to-unsubscribe
-  assert.ok(renderHtml(data, "pre").includes('reply with "unsubscribe"'));
+  // preview without a link never tells readers to reply (satsquatch.ca has no inbound mail); it points to the one-click link
+  for (const body of [renderHtml(data, "pre"), renderText(data), html, text]) assert.ok(!/reply/i.test(body), "no reply-to-unsubscribe wording");
+  assert.ok(renderHtml(data, "pre").includes("one-click unsubscribe link"));
+  // Alt 2 Showtime palette, and none of the old Bitcoin-orange
+  assert.ok(html.includes("#111314") && html.includes("#253122") && html.includes("#C59F6B") && html.includes("#F37420"));
+  assert.ok(!/#f7931a|#16181d|#fbfaf7/i.test(html), "old palette gone");
 });
 
 test("postal address line appears only when NEWSLETTER_POSTAL_ADDRESS is configured", () => {

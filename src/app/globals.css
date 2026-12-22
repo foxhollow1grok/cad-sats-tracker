@@ -275,3 +275,15 @@ img, svg { max-width: 100%; }
 /* Price chip: keep the timestamp together; on narrow phones stack it under the price. */
 .pricechip { flex-wrap: wrap; row-gap: 0; max-width: 100%; }
 .pricechip .upd { white-space: nowrap; }
+
+/* Newsletter CASL consent note (sits on the boss-orange signup card, so it uses ink black for contrast). */
+.card.signup .signup-consent { margin: 8px 0 0; font-size: .78rem; line-height: 1.45; color: #111314; }
+.card.signup .signup-consent a { color: #111314; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(17, 19, 20, .55); }
+.card.signup .signup-consent a:hover { color: #111314; text-decoration-color: #111314; }
+
+/* Trust pages (about, contact, privacy) */
+.prose { max-width: 760px; }
+.prose .card h2 { font-size: 1.15rem; margin: 18px 0 6px; }
+.prose .card h2:first-child { margin-top: 0; }
+.prose .card li { margin: 4px 0; }
+.prose .card { overflow-wrap: anywhere; }

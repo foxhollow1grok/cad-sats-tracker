@@ -49,6 +49,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/report">Report a fee change</Link>
               <Link href="/sponsor">Sponsor</Link>
               <Link href="/platforms">All platforms</Link>
+              <Link href="/about">About</Link>
+              <Link href="/contact">Contact</Link>
+              <Link href="/privacy">Privacy</Link>
             </div>
             <p><strong>Not financial advice.</strong> This site compares published fees and live prices to help you shop around. Prices move every second and platforms change fees. Always check the final quote before you buy. Some outbound links may become referral links; that never changes the ranking.</p>
             <p>© {new Date().getFullYear()} {SITE_NAME}. Made in Canada. Satsquatch hunts down the cheapest sats so you don&apos;t have to.</p>

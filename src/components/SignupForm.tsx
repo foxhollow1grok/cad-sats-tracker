@@ -1,3 +1,4 @@
+import Link from "next/link";
 import AjaxForm from "./AjaxForm";
 
 export default function SignupForm({ source = "home" }: { source?: string }) {
@@ -10,6 +11,11 @@ export default function SignupForm({ source = "home" }: { source?: string }) {
         <input type="hidden" name="source" value={source} />
         <input type="email" name="email" placeholder="you@email.com" aria-label="Email address" required autoComplete="email" />
       </AjaxForm>
+      {/* CASL express consent: clear, one line, right under the email input. */}
+      <p className="signup-consent">
+        By subscribing, you agree to receive the weekly Satsquatch Monday report. Unsubscribe in one click anytime.{" "}
+        <Link href="/privacy">Privacy policy</Link>.
+      </p>
     </div>
   );
 }

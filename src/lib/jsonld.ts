@@ -19,6 +19,18 @@ export function organizationLd(): JsonLdObject {
     url: SITE_URL,
     logo: abs("/brand/satsquatch-lockup.svg"),
     description: "Satsquatch tracks what it really costs to buy bitcoin in Canada, live, with fees and spreads included.",
+    alternateName: "Satsquatch Canada",
+    knowsAbout: ["bitcoin", "buying bitcoin in Canada", "Canadian bitcoin exchange fees", "bitcoin spreads", "Canadian spot bitcoin ETFs", "sats"],
+    areaServed: { "@type": "Country", name: "Canada" },
+    // No public email or phone is published; the contact page lists the ways to reach Satsquatch.
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      url: SITE_URL + "/contact",
+      areaServed: "CA",
+      availableLanguage: ["English"],
+    },
+    address: { "@type": "PostalAddress", addressRegion: "ON", addressCountry: "CA" },
   };
 }
 

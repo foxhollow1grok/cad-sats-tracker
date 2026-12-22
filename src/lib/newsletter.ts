@@ -119,78 +119,112 @@ export async function buildIssue(issueKey = torontoMondayKey()): Promise<{ data:
 }
 
 const go = (slug: string) => `${PUBLIC_SITE}/go/${slug}`;
-const tag = (live: boolean) => `<span style="font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;${live ? "background:#e3f6ea;color:#137a3f" : "background:#fff4dc;color:#8a5a00"}">${live ? "LIVE" : "EST."}</span>`;
+
+// Alt 2 "Showtime" brand tokens (Sanzo Wada): Ink Black, Deep Slate Olive, Blackish Olive, Cossack Green, Maple, Boss Orange.
+// The email uses a light reading surface (crisp in every client, and resilient to forced dark-mode inversion)
+// framed by obsidian header/footer bands, with maple rules and boss-orange CTAs.
+const C = {
+  black: "#111314",
+  olive: "#253122",
+  olive2: "#42533E",
+  green: "#437742",
+  maple: "#C59F6B",
+  orange: "#F37420",
+  page: "#EFEAE2",
+  card: "#FFFFFF",
+  ink: "#111314",
+  muted: "#4A524A",
+  line: "#E3D9C8",
+  bestRow: "#F6F0E6",
+  onDark: "#F6F3EE",
+  onDarkMuted: "#C9CCC5",
+} as const;
+const FONT = "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif";
+
+const pill = (text: string, bg: string, fg: string, border = bg) =>
+  `<span style="display:inline-block;font-size:10px;line-height:14px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:${bg};color:${fg};border:1px solid ${border};white-space:nowrap">${text}</span>`;
+const tag = (live: boolean) => (live ? pill("LIVE", C.green, "#FFFFFF") : pill("EST.", "#F4EBDD", "#6B4E22", C.maple));
+const bestPill = (text: string) => pill(text, C.orange, C.black);
 const linkLabel = (r: { referral: boolean }) => (r.referral ? "Referral link" : "Official site link");
 
+const TH = `padding:6px 4px;color:${C.olive2};font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid ${C.maple}`;
+
 function table(rows: IssueRow[], head: string) {
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px">
-  <tr style="color:#5d6470;font-size:11px;text-transform:uppercase;letter-spacing:.04em"><th align="left" style="padding:6px 4px">#</th><th align="left" style="padding:6px 4px">Platform</th><th align="right" style="padding:6px 4px">${head}</th><th align="right" style="padding:6px 4px">Cost</th></tr>
-  ${rows.map((r, i) => `<tr style="${i === 0 ? "background:#f2fbf5" : ""}">
-    <td style="padding:8px 4px;border-top:1px solid #e6e3dc;color:#5d6470">${i + 1}</td>
-    <td style="padding:8px 4px;border-top:1px solid #e6e3dc"><a href="${PUBLIC_SITE}/platforms/${r.slug}" style="color:#16181d;font-weight:700;text-decoration:none">${esc(r.name)}</a> ${tag(r.live)}${i === 0 ? ' <span style="font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;background:#f7931a;color:#fff">BEST</span>' : ""}<br><span style="font-size:11px;color:#5d6470">${esc(r.basis)}</span></td>
-    <td align="right" style="padding:8px 4px;border-top:1px solid #e6e3dc;font-weight:700;white-space:nowrap">${r.sats}</td>
-    <td align="right" style="padding:8px 4px;border-top:1px solid #e6e3dc;white-space:nowrap">${r.cost}</td></tr>`).join("\n")}
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;color:${C.ink}">
+  <tr><th align="left" style="${TH}">#</th><th align="left" style="${TH}">Platform</th><th align="right" style="${TH}">${head}</th><th align="right" style="${TH}">Cost</th></tr>
+  ${rows.map((r, i) => `<tr${i === 0 ? ` bgcolor="${C.bestRow}"` : ""}>
+    <td style="padding:8px 4px;border-top:1px solid ${C.line};color:${C.muted}${i === 0 ? ` background:${C.bestRow}` : ""}">${i + 1}</td>
+    <td style="padding:8px 4px;border-top:1px solid ${C.line}${i === 0 ? `;background:${C.bestRow}` : ""}"><a href="${PUBLIC_SITE}/platforms/${r.slug}" style="color:${C.ink};font-weight:700;text-decoration:none">${esc(r.name)}</a> ${tag(r.live)}${i === 0 ? " " + bestPill("BEST") : ""}<br><span style="font-size:11px;color:${C.muted}">${esc(r.basis)}</span></td>
+    <td align="right" style="padding:8px 4px;border-top:1px solid ${C.line};font-weight:700;white-space:nowrap;color:${C.ink}${i === 0 ? `;background:${C.bestRow}` : ""}">${r.sats}</td>
+    <td align="right" style="padding:8px 4px;border-top:1px solid ${C.line};white-space:nowrap;color:${C.ink}${i === 0 ? `;background:${C.bestRow}` : ""}">${r.cost}</td></tr>`).join("\n")}
 </table>`;
 }
 
 export interface RenderOptions {
-  /** Per-subscriber signed unsubscribe URL. Omitted in previews/dry runs (a generic "reply unsubscribe" line is shown instead). */
+  /** Per-subscriber signed unsubscribe URL. Always set for real sends; previews/dry runs show a one-click note without a personal link. */
   unsubscribeUrl?: string;
 }
+
+// satsquatch.ca has no inbound mail (no apex MX record), so never tell readers to reply to unsubscribe.
+const UNSUB_NOTE = "Every issue includes a one-click unsubscribe link, and it takes effect immediately.";
 
 function footerHtml(o: RenderOptions): string {
   const addr = postalAddress();
   const unsub = o.unsubscribeUrl
-    ? `<a href="${esc(o.unsubscribeUrl)}" style="color:#5d6470">Unsubscribe in one click</a>`
-    : `To unsubscribe, reply with "unsubscribe".`;
-  return `<strong>Not financial advice.</strong> Prices move every second and platforms change fees. Check the final quote before you buy.<br>
-  You're getting this because you signed up at <a href="${PUBLIC_SITE}" style="color:#5d6470">satsquatch.ca</a>. ${unsub}${addr ? `<br>
+    ? `<a href="${esc(o.unsubscribeUrl)}" style="display:inline-block;background:${C.orange};color:${C.black};text-decoration:none;font-weight:700;font-size:12px;padding:7px 12px;border-radius:6px">Unsubscribe in one click</a>`
+    : `<span style="color:${C.maple};font-weight:700">${UNSUB_NOTE}</span>`;
+  return `<strong style="color:${C.onDark}">Not financial advice.</strong> Prices move every second and platforms change fees. Check the final quote before you buy.<br>
+  You're getting this because you signed up at <a href="${PUBLIC_SITE}" style="color:${C.maple};text-decoration:underline">satsquatch.ca</a>.${o.unsubscribeUrl ? "" : "<br>" + unsub}<br>
+  ${o.unsubscribeUrl ? unsub + " &nbsp; " : ""}<a href="${PUBLIC_SITE}/privacy" style="color:${C.onDarkMuted};text-decoration:underline">Privacy policy</a>${addr ? `<br>
   ${esc(SITE_POSTAL_PREFIX)}${esc(addr)}` : ""}`;
 }
 const SITE_POSTAL_PREFIX = "Satsquatch · ";
 
+const H2 = `font-size:17px;line-height:1.3;margin:24px 0 6px;color:${C.olive};font-weight:800`;
+const LINK = `color:${C.olive};text-decoration:underline;font-weight:600`;
+
 export function renderHtml(d: IssueData, preheader: string, o: RenderOptions = {}): string {
   const best = d.oneTimeBest;
   const bestLinks = d.oneTime.slice(0, 3);
-  return `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc("The Satsquatch Monday report")}</title></head>
-<body style="margin:0;padding:0;background:#fbfaf7;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#16181d">
-<div style="display:none;max-height:0;overflow:hidden">${esc(preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:16px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border:1px solid #e6e3dc;border-radius:12px">
-<tr><td style="background:#16181d;padding:14px 20px;border-radius:12px 12px 0 0;color:#fff;font-weight:800;font-size:18px"><span style="display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#f7931a;margin-right:8px">🦶</span>Satsquatch <span style="font-weight:400;font-size:12px;color:#ffd39b;margin-left:6px">Track down the cheapest bitcoin in Canada</span></td></tr>
-<tr><td style="padding:20px">
-  <p style="margin:0;color:#5d6470;font-size:13px">The Satsquatch Monday report · ${esc(d.dateLabel)}</p>
-  <h1 style="margin:6px 0 8px;font-size:24px;line-height:1.2">${best ? `Best price this week: ${esc(best.name)}` : "This week's bitcoin buy costs in CAD"}</h1>
-  ${best ? `<p style="margin:0 0 6px;font-size:16px">C$100 gets you <strong>${best.sats} sats</strong> on ${esc(best.name)} (all-in cost ${best.cost} vs the market price).</p>` : ""}
-  ${d.btcCad ? `<p style="margin:0;display:inline-block;background:#fff3e2;color:#9a5200;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600">1 BTC ≈ ${fmtCad(d.btcCad, 0)}</p>` : ""}
+  return `<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>${esc("The Satsquatch Monday report")}</title></head>
+<body style="margin:0;padding:0;background:${C.page};font-family:${FONT};color:${C.ink}" bgcolor="${C.page}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.page}" style="background:${C.page}"><tr><td align="center" style="padding:16px 8px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.card}" style="max-width:600px;background:${C.card};border:1px solid ${C.line};border-radius:12px">
+<tr><td bgcolor="${C.black}" style="background:${C.black};padding:16px 20px;border-radius:12px 12px 0 0;border-bottom:3px solid ${C.orange};color:${C.onDark};font-weight:800;font-size:18px"><span style="display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:${C.orange};margin-right:8px;font-size:14px">🦶</span><span style="color:${C.onDark}">Satsquatch</span> <span style="font-weight:400;font-size:12px;color:${C.maple};margin-left:6px">Track down the cheapest bitcoin in Canada</span></td></tr>
+<tr><td bgcolor="${C.olive}" style="background:${C.olive};padding:6px 20px;color:${C.onDark};font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700">The Satsquatch Monday report · <span style="color:${C.maple};text-transform:none;letter-spacing:0;font-weight:600">${esc(d.dateLabel)}</span></td></tr>
+<tr><td style="padding:20px;color:${C.ink}">
+  <h1 style="margin:0 0 8px;font-size:24px;line-height:1.2;color:${C.ink}">${best ? `Best price this week: ${esc(best.name)}` : "This week's bitcoin buy costs in CAD"}</h1>
+  ${best ? `<p style="margin:0 0 8px;font-size:16px;line-height:1.5;color:${C.ink}">C$100 gets you <strong>${best.sats} sats</strong> on ${esc(best.name)} (all-in cost ${best.cost} vs the market price).</p>` : ""}
+  ${d.btcCad ? `<p style="margin:0;display:inline-block;background:${C.olive};color:${C.onDark};border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700">1 BTC ≈ <span style="color:${C.maple}">${fmtCad(d.btcCad, 0)}</span></p>` : ""}
 
-  <h2 style="font-size:17px;margin:22px 0 6px">C$100, one-time buy</h2>
+  <h2 style="${H2}">C$100, one-time buy</h2>
   ${table(d.oneTime, "Sats for C$100")}
 
-  <h2 style="font-size:17px;margin:22px 0 6px">Buying C$100 every week? Ranked by lowest yearly fee drag</h2>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px">
-  <tr style="color:#5d6470;font-size:11px;text-transform:uppercase"><th align="left" style="padding:6px 4px">#</th><th align="left" style="padding:6px 4px">Platform</th><th align="right" style="padding:6px 4px">Sats / buy</th><th align="right" style="padding:6px 4px">Yearly fees</th></tr>
-  ${d.weekly.map((r, i) => `<tr style="${i === 0 ? "background:#f2fbf5" : ""}"><td style="padding:7px 4px;border-top:1px solid #e6e3dc;color:#5d6470">${i + 1}</td><td style="padding:7px 4px;border-top:1px solid #e6e3dc"><a href="${PUBLIC_SITE}/platforms/${r.slug}" style="color:#16181d;font-weight:700;text-decoration:none">${esc(r.name)}</a>${i === 0 ? ' <span style="font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;background:#f7931a;color:#fff">LOWEST FEES</span>' : ""}<br><span style="font-size:11px;color:#5d6470">${esc(r.basis)}</span></td><td align="right" style="padding:7px 4px;border-top:1px solid #e6e3dc;font-weight:700;white-space:nowrap">${r.sats}</td><td align="right" style="padding:7px 4px;border-top:1px solid #e6e3dc;white-space:nowrap">${r.yearly ?? "—"}</td></tr>`).join("\n")}
+  <h2 style="${H2}">Buying C$100 every week? Ranked by lowest yearly fee drag</h2>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;color:${C.ink}">
+  <tr><th align="left" style="${TH}">#</th><th align="left" style="${TH}">Platform</th><th align="right" style="${TH}">Sats / buy</th><th align="right" style="${TH}">Yearly fees</th></tr>
+  ${d.weekly.map((r, i) => `<tr${i === 0 ? ` bgcolor="${C.bestRow}"` : ""}><td style="padding:7px 4px;border-top:1px solid ${C.line};color:${C.muted}${i === 0 ? `;background:${C.bestRow}` : ""}">${i + 1}</td><td style="padding:7px 4px;border-top:1px solid ${C.line}${i === 0 ? `;background:${C.bestRow}` : ""}"><a href="${PUBLIC_SITE}/platforms/${r.slug}" style="color:${C.ink};font-weight:700;text-decoration:none">${esc(r.name)}</a>${i === 0 ? " " + bestPill("LOWEST FEES") : ""}<br><span style="font-size:11px;color:${C.muted}">${esc(r.basis)}</span></td><td align="right" style="padding:7px 4px;border-top:1px solid ${C.line};font-weight:700;white-space:nowrap${i === 0 ? `;background:${C.bestRow}` : ""}">${r.sats}</td><td align="right" style="padding:7px 4px;border-top:1px solid ${C.line};white-space:nowrap${i === 0 ? `;background:${C.bestRow}` : ""}">${r.yearly ?? "—"}</td></tr>`).join("\n")}
   </table>
-  <p style="margin:4px 0 0;font-size:11px;color:#5d6470">Yearly fees = estimated fee drag on 52 weekly C$100 buys (ETF MERs included).</p>
-  <p style="margin:6px 0 0;font-size:12px"><a href="${PUBLIC_SITE}/calculator" style="color:#9a5200">Try your own amount in the calculator →</a></p>
+  <p style="margin:4px 0 0;font-size:11px;color:${C.muted}">Yearly fees = estimated fee drag on 52 weekly C$100 buys (ETF MERs included).</p>
+  <p style="margin:6px 0 0;font-size:13px"><a href="${PUBLIC_SITE}/calculator" style="${LINK}">Try your own amount in the calculator →</a></p>
 
-  <h2 style="font-size:17px;margin:22px 0 6px">Quick take</h2>
-  <p style="margin:0;font-size:14px;line-height:1.5">${esc(d.commentary)}</p>
+  <h2 style="${H2}">Quick take</h2>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td bgcolor="${C.bestRow}" style="background:${C.bestRow};border-left:4px solid ${C.maple};padding:10px 12px;font-size:14px;line-height:1.5;color:${C.ink}">${esc(d.commentary)}</td></tr></table>
 
-  <h2 style="font-size:17px;margin:22px 0 6px">Fee &amp; promo changes</h2>
-  ${d.feeChanges.length ? `<ul style="margin:0;padding-left:18px;font-size:14px">${d.feeChanges.map((f) => `<li><strong>${esc(f.name)}:</strong> ${esc(f.text)}${f.source ? ` (<a href="${esc(f.source)}" style="color:#9a5200">source</a>)` : ""}</li>`).join("")}</ul>` : `<p style="margin:0;font-size:14px;color:#5d6470">No verified fee or promo changes this week. Spotted one? <a href="${PUBLIC_SITE}/report" style="color:#9a5200">Tell us</a>.</p>`}
+  <h2 style="${H2}">Fee &amp; promo changes</h2>
+  ${d.feeChanges.length ? `<ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:${C.ink}">${d.feeChanges.map((f) => `<li><strong>${esc(f.name)}:</strong> ${esc(f.text)}${f.source ? ` (<a href="${esc(f.source)}" style="${LINK}">source</a>)` : ""}</li>`).join("")}</ul>` : `<p style="margin:0;font-size:14px;color:${C.muted}">No verified fee or promo changes this week. Spotted one? <a href="${PUBLIC_SITE}/report" style="${LINK}">Tell us</a>.</p>`}
 
-  <h2 style="font-size:17px;margin:22px 0 6px">Bitcoin ETFs (TFSA / RRSP)</h2>
-  <p style="margin:0;font-size:14px">${d.etfs.map((e) => `<a href="${PUBLIC_SITE}/platforms/${e.slug}" style="color:#16181d">${esc(e.ticker)}</a> MER ${e.mer ?? "n/a"}%`).join(" · ")}</p>
+  <h2 style="${H2}">Bitcoin ETFs (TFSA / RRSP)</h2>
+  <p style="margin:0;font-size:14px;line-height:1.6;color:${C.ink}">${d.etfs.map((e) => `<a href="${PUBLIC_SITE}/platforms/${e.slug}" style="color:${C.ink};font-weight:700">${esc(e.ticker)}</a> <span style="color:${C.muted}">MER ${e.mer ?? "n/a"}%</span>`).join(" · ")}</p>
 
-  <h2 style="font-size:17px;margin:22px 0 6px">Where to buy</h2>
-  <p style="margin:0 0 8px;font-size:12px;color:#5d6470">${d.referralCount ? "Links marked <strong>Referral link</strong> may earn us a commission at no cost to you. They never change the ranking." : "No referral links yet. Every link below goes to the platform's official site."}</p>
-  ${bestLinks.map((r) => `<p style="margin:0 0 8px"><a href="${go(r.slug)}" style="display:inline-block;background:#f7931a;color:#fff;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:8px;font-size:14px">Visit ${esc(r.name)} →</a> <span style="font-size:11px;color:#5d6470;border:1px solid #e6e3dc;border-radius:4px;padding:1px 5px">${linkLabel(r)}</span></p>`).join("\n")}
+  <h2 style="${H2}">Where to buy</h2>
+  <p style="margin:0 0 10px;font-size:12px;color:${C.muted}">${d.referralCount ? "Links marked <strong>Referral link</strong> may earn us a commission at no cost to you. They never change the ranking." : "No referral links yet. Every link below goes to the platform's official site."}</p>
+  ${bestLinks.map((r) => `<p style="margin:0 0 8px"><a href="${go(r.slug)}" style="display:inline-block;background:${C.orange};color:${C.black};text-decoration:none;font-weight:800;padding:10px 14px;border-radius:8px;font-size:14px">Visit ${esc(r.name)} →</a> <span style="font-size:11px;color:${C.olive2};border:1px solid ${C.maple};border-radius:4px;padding:1px 5px">${linkLabel(r)}</span></p>`).join("\n")}
 
-  ${d.unranked.length ? `<p style="margin:14px 0 0;font-size:12px;color:#5d6470">Not ranked (spread not published): ${d.unranked.map((u) => `<a href="${PUBLIC_SITE}/platforms/${u.slug}" style="color:#5d6470">${esc(u.name)}</a>`).join(", ")}.</p>` : ""}
+  ${d.unranked.length ? `<p style="margin:14px 0 0;font-size:12px;color:${C.muted}">Not ranked (spread not published): ${d.unranked.map((u) => `<a href="${PUBLIC_SITE}/platforms/${u.slug}" style="color:${C.olive2};text-decoration:underline">${esc(u.name)}</a>`).join(", ")}.</p>` : ""}
 </td></tr>
-<tr><td style="padding:14px 20px;border-top:1px solid #e6e3dc;font-size:11px;color:#5d6470;line-height:1.5">
+<tr><td bgcolor="${C.black}" style="background:${C.black};padding:16px 20px;border-top:3px solid ${C.orange};border-radius:0 0 12px 12px;font-size:12px;color:${C.onDarkMuted};line-height:1.6">
   ${footerHtml(o)}
 </td></tr>
 </table></td></tr></table></body></html>`;
@@ -211,7 +245,8 @@ export function renderText(d: IssueData, o: RenderOptions = {}): string {
   lines.push("", "Where to buy" + (d.referralCount ? " (links marked referral may earn us a commission):" : " (official site links, no referral links yet):"));
   d.oneTime.slice(0, 3).forEach((r) => lines.push(`- ${r.name} [${linkLabel(r)}]: ${go(r.slug)}`));
   lines.push("", `Calculator: ${PUBLIC_SITE}/calculator`, "", "Not financial advice.");
-  lines.push(o.unsubscribeUrl ? `Unsubscribe in one click: ${o.unsubscribeUrl}` : 'To unsubscribe, reply with "unsubscribe".');
+  lines.push(o.unsubscribeUrl ? `Unsubscribe in one click: ${o.unsubscribeUrl}` : UNSUB_NOTE);
+  lines.push(`Privacy policy: ${PUBLIC_SITE}/privacy`);
   const addr = postalAddress();
   if (addr) lines.push(`${SITE_POSTAL_PREFIX}${addr}`);
   return lines.join("\n");
