@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/og";
 import { getEntries } from "@/lib/entries";
 import AjaxForm from "@/components/AjaxForm";
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: "Report a fee change", description: "Tell us about a new fee, spread or promo on a Canadian bitcoin platform.", alternates: { canonical: "/report" } };
+export const metadata: Metadata = { title: "Report a fee change", description: "Tell us about a new fee, spread or promo on a Canadian bitcoin platform.", alternates: { canonical: "/report" }, ...pageOg("Report a fee change", "Tell us about a new fee, spread or promo on a Canadian bitcoin platform.", "/report") };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ p?: string }> }) {
   const [{ p }, entries] = await Promise.all([searchParams, getEntries()]);

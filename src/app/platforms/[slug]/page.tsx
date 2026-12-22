@@ -5,6 +5,10 @@ import { getEntries, getEntry, KIND_LABEL, TAG_LABEL } from "@/lib/entries";
 import { getPrices } from "@/lib/prices";
 import { compute, rankBySats, fmtCad, fmtPct, fmtSats } from "@/lib/pricing";
 import SignupForm from "@/components/SignupForm";
+import { CHEAPEST_PATH, comparePath, comparisonsFor } from "@/lib/comparisons";
+import { breadcrumbLd, faqLd, graphLd, type Faq } from "@/lib/jsonld";
+import { pageOg } from "@/lib/og";
+import { Breadcrumbs, FaqSection, JsonLd } from "@/components/Seo";
 
 export const revalidate = 300;
 
@@ -13,7 +17,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const e = await getEntry(slug);
   if (!e) return { title: "Not found" };
   const title = e.kind === "etf" ? `${e.name}: MER, fees and how to buy in Canada` : e.kind === "broker" ? `${e.name}: commissions for bitcoin ETFs` : `${e.name} fees in Canada: how many sats C$100 gets you`;
-  return { title, description: `${e.fee_summary ?? ""}`.slice(0, 155), alternates: { canonical: `/platforms/${e.slug}` } };
+  const description = `${e.fee_summary ?? ""}`.slice(0, 155);
+  const path = `/platforms/${e.slug}`;
+  return { title, description, alternates: { canonical: path }, ...pageOg(title, description, path) };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -26,10 +32,36 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const rw = prices && entry.recurring_spread_pct !== null ? compute(entry, prices, 100, "weekly") : null;
   const rank = prices ? rankBySats(all, prices, 100).ranked.findIndex((x) => x.entry.slug === entry.slug) : -1;
   const outbound = `/go/${entry.slug}`;
+  const short = entry.name.replace(/\s*\(.*\)$/, "");
+  const related = comparisonsFor(entry.slug);
+  const path = `/platforms/${entry.slug}`;
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: "Platforms", path: "/platforms" },
+    { name: short, path },
+  ];
+  const faqs: Faq[] = [];
+  if (r) {
+    faqs.push(r.rankable
+      ? { q: `How many sats does C$100 get you on ${short} right now?`, a: `Right now, C$100 gets you about ${fmtSats(r.sats)} sats on ${short} (${r.basis.toLowerCase()}), an all-in cost of about ${fmtPct(r.costPct)} vs the market price.${rank >= 0 ? ` Ranked #${rank + 1} on our live table.` : ""}` }
+      : { q: `How much does it cost to buy bitcoin on ${short}?`, a: `${r.basis}. ${short} doesn't publish its spread, so we don't rank it or guess. Compare its checkout quote with the live table on our homepage before you buy.` });
+  }
+  if (entry.kind === "etf") {
+    faqs.push({ q: `What does ${short} cost per year?`, a: `${short} has an MER of ${entry.mer_pct}% a year, about ${fmtCad(entry.mer_pct ?? 0)} per C$100 invested. You buy it through a brokerage account, and it can be held in a TFSA or RRSP.` });
+    faqs.push({ q: `Can I withdraw bitcoin from ${short} to my own wallet?`, a: "No. A bitcoin ETF gives you price exposure through fund units, not coins you can move to your own wallet." });
+  } else if (entry.kind === "broker") {
+    faqs.push({ q: `Can I buy bitcoin ETFs through ${short}?`, a: `${entry.fee_summary ?? ""} Canadian spot bitcoin ETFs trade on the TSX and can be held in a TFSA or RRSP.`.trim() });
+  } else {
+    faqs.push({ q: `What are ${short}'s fees?`, a: entry.fee_summary ?? "See the provider's fee page, linked in Sources below." });
+    faqs.push({ q: `Can I withdraw bitcoin from ${short} to my own wallet?`, a: `${entry.self_custody ? "Yes." : "No."} ${entry.btc_withdrawal ?? ""}`.trim() });
+  }
+  if (entry.kind !== "etf" && entry.kind !== "broker" && entry.funding) faqs.push({ q: `How do I fund ${short} in CAD?`, a: entry.funding });
+  const ld = graphLd([breadcrumbLd(crumbs), faqLd(faqs)]);
 
   return (
     <>
-      <p className="small"><Link href="/platforms">← All platforms</Link></p>
+      <JsonLd data={ld} />
+      <Breadcrumbs crumbs={crumbs} />
       <section className="hero">
         <span className="tiny muted">{KIND_LABEL[entry.kind]}</span>
         <h1>{entry.name}</h1>
@@ -39,7 +71,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div>
           {r && (
             <div className="card">
-              <h3>C$100 on {entry.name} right now</h3>
+              <h2 style={{ marginTop: 0 }}>C$100 on {entry.name} right now</h2>
               {r.rankable ? (
                 <>
                   <p style={{ fontSize: "1.6rem", fontWeight: 800, margin: "4px 0" }}>{fmtSats(r.sats)} sats {r.live ? <span className="badge live">Live</span> : <span className="badge est">Est.</span>}</p>
@@ -64,7 +96,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <p style={{ marginTop: 12 }}><a className="btn" href={outbound} rel="sponsored nofollow noopener" target="_blank">Visit {entry.name.replace(/\s*\(.*\)$/, "")} →</a></p>
           </div>
           <div className="card">
-            <h3>Sources</h3>
+            <h2>Sources</h2>
             <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>
               {entry.sources.map((s) => <li key={s.url}><a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a></li>)}
             </ul>
@@ -73,8 +105,17 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </div>
         <aside>
           <SignupForm source={`platform:${entry.slug}`} />
-          <div className="card"><h3>Compare</h3><p className="small muted">See how {entry.name.replace(/\s*\(.*\)$/, "")} stacks up on one-time and weekly buys.</p><Link className="btn secondary" href="/calculator">Open the calculator</Link></div>
+          <div className="card"><h2 style={{ marginTop: 0 }}>Compare</h2><p className="small muted">See how {short} stacks up on one-time and weekly buys.</p>
+            <ul className="small" style={{ paddingLeft: 18 }}>
+              {related.map((x) => <li key={x.comparison.slug}><Link href={comparePath(x.comparison.slug)}>{x.selfShort} vs {x.otherShort}</Link></li>)}
+              <li><Link href={CHEAPEST_PATH}>Cheapest way to buy bitcoin in Canada (live)</Link></li>
+              {related.length === 0 && <li><Link href="/platforms">All platforms</Link></li>}
+            </ul>
+            <Link className="btn secondary" href="/calculator">Open the calculator</Link></div>
         </aside>
+      </div>
+      <div style={{ marginTop: 12 }}>
+        <FaqSection faqs={faqs} heading={`${short} FAQ`} />
       </div>
     </>
   );

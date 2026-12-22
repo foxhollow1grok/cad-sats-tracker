@@ -39,7 +39,10 @@ if (opt("--to")) body.to = opt("--to");
 const r = await fetch(`${base}/api/admin/newsletter`, { method: "POST", headers: { Authorization: `Bearer ${ADMIN}`, "content-type": "application/json" }, body: JSON.stringify(body) });
 const j = await r.json().catch(() => ({}));
 if (j.html) writeFiles(j.issue_key, j.html, j.text);
-const { html, text, ...rest } = j;
+// Drop the rendered email bodies from stdout; they are already written to newsletter/.
+const rest = { ...j };
+delete rest.html;
+delete rest.text;
 console.log(JSON.stringify({ http: r.status, ...rest }, null, 1));
 process.exit(r.ok ? 0 : 1);
 

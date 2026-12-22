@@ -79,6 +79,7 @@ main { padding: 16px 0 40px; }
 .badge.best { background: var(--accent); color: #fff; }
 
 .grid2 { display: grid; gap: 12px; grid-template-columns: 1fr; }
+.grid2 > * { min-width: 0; }
 @media (min-width: 860px) { .grid2 { grid-template-columns: 1.6fr 1fr; } }
 
 /* Forms */
@@ -90,8 +91,14 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #ffc982; border-c
 .btn { display: inline-block; background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 1rem; cursor: pointer; text-decoration: none; text-align: center; }
 .btn:hover { background: #e07f05; color: #fff; }
 .btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-.inline { display: flex; gap: 8px; }
-.inline input { flex: 1; min-width: 0; }
+/* Wraps onto two rows (input, then full-width button) when the container is too narrow for both,
+   so the email placeholder never gets clipped in the sidebar or on small screens. */
+.inline { display: flex; flex-wrap: wrap; gap: 8px; }
+.inline input { flex: 1 1 11rem; min-width: 0; width: auto; }
+.inline .btn { flex: 1 0 auto; white-space: nowrap; }
+/* Sidebar forms are narrow on desktop: always stack input above a full-width button. */
+aside .inline { flex-direction: column; }
+aside .inline input, aside .inline .btn { flex: 0 0 auto; width: 100%; }
 .msg-ok { color: var(--good); font-size: .9rem; }
 .msg-err { color: #b42318; font-size: .9rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -131,4 +138,17 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #ffc982; border-c
   h1 { font-size: 2rem; }
   .hero h1 { font-size: 1.7rem; }
   .kv { grid-template-columns: 1fr 1fr; }
+}
+
+/* Wide tables scroll inside their card instead of pushing the page wider than the screen. */
+.table-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll:focus-visible { outline: 2px solid #ffc982; }
+img, svg { max-width: 100%; }
+
+/* Phones: let the small "basis" note under each sats number wrap, so head-to-head tables fit the
+   screen instead of hiding the second platform off to the right. The sats figure itself stays on one line. */
+@media (max-width: 600px) {
+  .table td.num, .table th.num { white-space: normal; }
+  .table td.num .sats { white-space: nowrap; }
+  .table td.num .basis { overflow-wrap: anywhere; }
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/og";
 import { getEntries } from "@/lib/entries";
 import { getPrices } from "@/lib/prices";
 import Calculator from "@/components/Calculator";
@@ -8,7 +9,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Bitcoin fee calculator (CAD): one-time or weekly buys",
   description: "Enter a CAD amount, pick one-time or weekly, and see which Canadian platform or bitcoin ETF costs least over a year, fees and spreads included.",
-  alternates: { canonical: "/calculator" },
+  alternates: { canonical: "/calculator" }, ...pageOg("Bitcoin fee calculator (CAD): one-time or weekly buys", "Enter a CAD amount, pick one-time or weekly, and see which Canadian platform or bitcoin ETF costs least over a year, fees and spreads included.", "/calculator"),
 };
 
 export default async function Page() {

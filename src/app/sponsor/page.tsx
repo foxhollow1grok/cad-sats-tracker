@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/og";
 import { q } from "@/lib/db";
 import AjaxForm from "@/components/AjaxForm";
 import { SPONSOR_PRICE_CAD } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Sponsor Satsquatch", description: "Reach Canadians who are actively comparing where to buy bitcoin. One sponsor a week, site plus newsletter.", alternates: { canonical: "/sponsor" } };
+export const metadata: Metadata = { title: "Sponsor Satsquatch", description: "Reach Canadians who are actively comparing where to buy bitcoin. One sponsor a week, site plus newsletter.", alternates: { canonical: "/sponsor" }, ...pageOg("Sponsor Satsquatch", "Reach Canadians who are actively comparing where to buy bitcoin. One sponsor a week, site plus newsletter.", "/sponsor") };
 
 export default async function Page() {
   const [pv30, pvAll, subs, clicks, since, weeks] = await Promise.all([

@@ -25,7 +25,6 @@ export const DAILY_RESERVE = 5;
 export interface Recipient { signup_id: number; email: string }
 export interface OutgoingEmail { from: string; to: string; subject: string; html: string; text: string; headers?: Record<string, string> }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export interface AudienceDeps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   query: <T = any>(text: string, params?: unknown[]) => Promise<T[]>;

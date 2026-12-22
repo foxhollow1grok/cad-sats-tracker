@@ -150,3 +150,12 @@ CREATE TABLE IF NOT EXISTS newsletter_recipient_sends (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   PRIMARY KEY (issue_key, signup_id)
 );
+
+-- Privacy-friendly traffic sources for page views: bare referrer hostname, "utm:<utm_source>", "direct" or "internal".
+-- No cookies, IPs, or full referrer URLs are stored. Created lazily by /api/pv too.
+CREATE TABLE IF NOT EXISTS pageview_sources (
+  day DATE NOT NULL,
+  source TEXT NOT NULL,
+  views INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, source)
+);

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/og";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "How we calculate", description: "How Satsquatch turns live prices and published fees into sats per C$100.", alternates: { canonical: "/methodology" } };
+export const metadata: Metadata = { title: "How we calculate", description: "How Satsquatch turns live prices and published fees into sats per C$100.", alternates: { canonical: "/methodology" }, ...pageOg("How we calculate", "How Satsquatch turns live prices and published fees into sats per C$100.", "/methodology") };
 
 export default function Page() {
   return (

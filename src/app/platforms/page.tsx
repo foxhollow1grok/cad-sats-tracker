@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOg } from "@/lib/og";
 import { getEntries } from "@/lib/entries";
 import Directory from "@/components/Directory";
 
@@ -6,7 +7,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Every way to buy bitcoin in Canada: exchanges, apps, ETFs, brokers",
   description: "Search and filter Canadian bitcoin exchanges, apps, spot bitcoin ETFs and brokers by fees, Interac, self-custody withdrawals and more.",
-  alternates: { canonical: "/platforms" },
+  alternates: { canonical: "/platforms" }, ...pageOg("Every way to buy bitcoin in Canada: exchanges, apps, ETFs, brokers", "Search and filter Canadian bitcoin exchanges, apps, spot bitcoin ETFs and brokers by fees, Interac, self-custody withdrawals and more.", "/platforms"),
 };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ type?: string }> }) {

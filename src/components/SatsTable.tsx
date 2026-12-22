@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { Result } from "@/lib/pricing";
 import { fmtPct, fmtSats } from "@/lib/pricing";
 
-export default function SatsTable({ ranked, amount }: { ranked: Result[]; amount: number }) {
+export default function SatsTable({ ranked, amount }: { ranked: Result[]; amount: number | string }) {
   return (
-    <table className="table">
+    <div className="table-scroll" tabIndex={0} role="region" aria-label="Scrollable table"><table className="table">
       <thead>
         <tr><th className="rank">#</th><th>Platform</th><th className="num">Sats for C${amount}</th><th className="num">Cost</th></tr>
       </thead>
@@ -23,6 +23,6 @@ export default function SatsTable({ ranked, amount }: { ranked: Result[]; amount
           </tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
   );
 }

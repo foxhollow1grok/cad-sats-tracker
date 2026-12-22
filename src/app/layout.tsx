@@ -38,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="footer">
           <div className="wrap">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <a href="/" className="footer-logo" aria-label={SITE_NAME + " home"}><img src="/brand/satsquatch-lockup.svg" alt={SITE_NAME} width={541} height={128} /></a>
+            <Link href="/" className="footer-logo" aria-label={SITE_NAME + " home"}><img src="/brand/satsquatch-lockup.svg" alt={SITE_NAME} width={541} height={128} /></Link>
             <div className="links">
               <Link href="/methodology">How we calculate</Link>
               <Link href="/report">Report a fee change</Link>
