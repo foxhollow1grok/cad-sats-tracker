@@ -21,7 +21,7 @@ export default async function Page() {
     <>
       <section className="hero">
         <h1>Sponsor Satsquatch</h1>
-        <p>One sponsor per week, shown in the bar at the top of every page and in the Monday email. Starting at <strong>C${SPONSOR_PRICE_CAD}/week</strong>.</p>
+        <p>One sponsor per week, shown as a clearly labelled sponsor spot and in the Monday email. Starting at <strong>C${SPONSOR_PRICE_CAD}/week</strong>.</p>
       </section>
       <h2>Real numbers (live from our database)</h2>
       <div className="stats">

@@ -52,14 +52,6 @@ strong { font-weight: 750; }
 .tiny { font-size: .75rem; }
 .mono { font-variant-numeric: tabular-nums; }
 
-/* Sponsor bar: boss orange strip */
-.sponsorbar { background: var(--orange); color: var(--black); font-size: .85rem; font-weight: 600; }
-.sponsorbar .wrap { display: flex; align-items: center; gap: 10px; padding-top: 6px; padding-bottom: 6px; }
-.sponsorbar a { color: var(--black); text-decoration: none; flex: 1; font-weight: 700; }
-.sponsorbar a:hover { text-decoration: underline; color: var(--black); }
-.sponsorbar .tag { font-family: var(--cond); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; background: var(--black); color: var(--orange); padding: 1px 8px; border-radius: 4px; }
-.sponsorbar button { background: none; border: 0; color: var(--black); font-size: 1.2rem; cursor: pointer; padding: 0 4px; line-height: 1; font-weight: 800; }
-
 /* Header */
 .header { background: rgba(13, 15, 15, 0.92); border-bottom: 1px solid var(--line); }
 .header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }

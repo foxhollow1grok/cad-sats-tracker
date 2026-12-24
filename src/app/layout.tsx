@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
 import "./globals.css";
-import SponsorBar from "@/components/SponsorBar";
 import Beacon from "@/components/Beacon";
 import { SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
@@ -25,7 +24,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-CA" className={`${archivo.variable} ${barlow.variable} ${inter.variable}`}>
       <body>
-        <SponsorBar />
         <header className="header">
           <div className="wrap">
             <Link href="/" className="brand" aria-label={SITE_NAME + " home"}>
