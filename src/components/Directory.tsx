@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Entry } from "@/lib/types";
 import { KIND_LABEL, TAG_LABEL } from "@/lib/entries";
-import Monogram from "@/components/Monogram";
 import Qualifiers from "@/components/Qualifiers";
 
 const KINDS = [["all", "All"], ["exchange", "Exchanges"], ["app", "Apps"], ["etf", "ETFs"], ["broker", "Brokers"]] as const;
@@ -70,7 +69,7 @@ export default function Directory({ entries, initialType }: { entries: Entry[]; 
           {results.map((e) => (
             <div key={e.slug} className="card">
               <span className="tiny muted">{KIND_LABEL[e.kind]}</span>
-              <span className="dir-head"><Monogram entry={e} /><Link href={`/platforms/${e.slug}`} className="dir-name"><strong>{e.name}</strong></Link></span>
+              <Link href={`/platforms/${e.slug}`} className="dir-name"><strong>{e.name}</strong></Link>
               <span className="small">{costLine(e)}</span>
               <span>{e.tags.filter((t) => TAG_LABEL[t] && !["etf", "broker", "non_custodial"].includes(t)).slice(0, 4).map((t) => <span key={t} className="tagpill">{TAG_LABEL[t]}</span>)}</span>
               <Qualifiers entry={e} />

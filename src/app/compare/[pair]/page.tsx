@@ -12,7 +12,6 @@ import { Breadcrumbs, FaqSection, JsonLd } from "@/components/Seo";
 import SignupForm from "@/components/SignupForm";
 import type { Entry } from "@/lib/types";
 import NuanceCallout from "@/components/NuanceCallout";
-import Monogram from "@/components/Monogram";
 
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
@@ -106,7 +105,7 @@ export default async function Page({ params }: { params: Promise<{ pair: string 
             <h2 style={{ marginTop: 0 }}>Live head-to-head: sats you get</h2>
             <p className="small" style={{ marginTop: 0 }}>{c.intro}</p>
             <div className="table-scroll" tabIndex={0} role="region" aria-label="Scrollable table"><table className="table">
-              <thead><tr><th>One-time buy</th><th className="num"><span className="th-tile"><Monogram entry={ea} />{c.aShort}</span></th><th className="num"><span className="th-tile"><Monogram entry={eb} />{c.bShort}</span></th></tr></thead>
+              <thead><tr><th>One-time buy</th><th className="num"><span className="th-name">{c.aShort}</span></th><th className="num"><span className="th-name">{c.bShort}</span></th></tr></thead>
               <tbody>
                 <tr><td>C$100</td><td className="num">{satsCell(a100)}</td><td className="num">{satsCell(b100)}</td></tr>
                 <tr><td>C$1,000</td><td className="num">{satsCell(a1000)}</td><td className="num">{satsCell(b1000)}</td></tr>

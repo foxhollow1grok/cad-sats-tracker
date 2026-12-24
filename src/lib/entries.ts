@@ -2,10 +2,10 @@ import { q } from "./db";
 import type { Entry } from "./types";
 import seed from "../../data/entries.json";
 
-// The database is the source for fees, but the custody / privacy / rail qualifiers, brand tiles and the
+// The database is the source for fees, but the custody / privacy / rail qualifiers and the
 // corrected NDAX, Shakepay, Newton and VirgoCX withdrawal text live in data/entries.json. Merge them in by slug so the site shows the
 // verified data without a schema migration. NDAX's withdrawal text is taken from the JSON (tier fix).
-type SeedNuance = Pick<Entry, "custody" | "custody_note" | "rails" | "rail_notes" | "privacy" | "nuance_sources" | "nuance_checked" | "brand_color" | "monogram"> & { btc_withdrawal?: string | null; sources?: Entry["sources"] };
+type SeedNuance = Pick<Entry, "custody" | "custody_note" | "rails" | "rail_notes" | "privacy" | "nuance_sources" | "nuance_checked"> & { btc_withdrawal?: string | null; sources?: Entry["sources"] };
 const SEED = new Map<string, SeedNuance>((seed as unknown as (SeedNuance & { slug: string })[]).map((e) => [e.slug, e]));
 const OVERRIDE_WITHDRAWAL = new Set(["ndax", "shakepay", "newton", "virgocx"]);
 // Platforms whose verified source links were added in data/entries.json; merged into the DB list by URL.
@@ -22,8 +22,6 @@ function withNuance(e: Entry): Entry {
     privacy: s?.privacy ?? [],
     nuance_sources: s?.nuance_sources ?? [],
     nuance_checked: s?.nuance_checked ?? null,
-    brand_color: s?.brand_color ?? null,
-    monogram: s?.monogram ?? null,
   };
   if (s && OVERRIDE_WITHDRAWAL.has(e.slug) && s.btc_withdrawal) merged.btc_withdrawal = s.btc_withdrawal;
   if (s && MERGE_SOURCES.has(e.slug) && s.sources) {

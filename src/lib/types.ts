@@ -43,9 +43,6 @@ export interface Entry {
   privacy: PrivacyFeature[];
   nuance_sources: SourceLink[];
   nuance_checked: string | null;
-  // Signature brand colour (accent only) and 2-letter monogram for the 24x24 tile. No third-party logo files.
-  brand_color: string | null;
-  monogram: string | null;
   last_verified: string;
 }
 

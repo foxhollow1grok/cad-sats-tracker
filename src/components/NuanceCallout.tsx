@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Entry, Rail } from "@/lib/types";
-import Monogram from "./Monogram";
 import Qualifiers from "./Qualifiers";
 
 const RAIL_SHORT: Record<Rail, string> = { on_chain: "On-chain", lightning: "Lightning", liquid: "Liquid" };
@@ -37,7 +36,7 @@ export default function NuanceCallout({ a, b, aShort, bShort }: { a: Entry; b: E
       <div className="nuance-grid">
         {cols.map(({ e, s }) => (
           <div key={e.slug} className="nuance-col">
-            <div className="nuance-head"><Monogram entry={e} /><strong>{s}</strong></div>
+            <strong>{s}</strong>
             <div className="nuance-badges">
               {e.custody === "custodial" && <span className="qbadge static">Custodial</span>}
               <Qualifiers entry={e} showBatched />

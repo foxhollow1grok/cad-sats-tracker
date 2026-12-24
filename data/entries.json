@@ -48,9 +48,7 @@
         "url": "https://ndax.io/en/blog/article/move-bitcoin-faster-with-btc-lightning-on-ndax"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#2DD4BF",
-    "monogram": "ND"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "kraken-pro",
@@ -102,9 +100,7 @@
         "url": "https://support.kraken.com/articles/360000767986-cryptocurrency-withdrawal-fees-and-minimums"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#8B7CF6",
-    "monogram": "KP"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "kraken",
@@ -156,9 +152,7 @@
         "url": "https://support.kraken.com/articles/360000767986-cryptocurrency-withdrawal-fees-and-minimums"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#8B7CF6",
-    "monogram": "KR"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "bull-bitcoin",
@@ -231,9 +225,7 @@
         "url": "https://www.bullbitcoin.com/rates"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#F2B134",
-    "monogram": "BB"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "shakepay",
@@ -310,9 +302,7 @@
         "url": "https://help.shakepay.com/en/articles/12334301-how-to-receive-or-withdraw-bitcoin-on-the-lightning-network"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#4C8DFF",
-    "monogram": "SP"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "wealthsimple",
@@ -368,9 +358,7 @@
         "url": "https://help.wealthsimple.com/hc/en-ca/articles/360058451693-What-crypto-buy-and-sell-prices-include"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#E8E4DC",
-    "monogram": "WS"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "newton",
@@ -428,9 +416,7 @@
         "url": "https://help.newton.co/hc/en-us/articles/360052371793-What-are-Newton-s-Fees"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#3DDC84",
-    "monogram": "NW"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "bitbuy",
@@ -473,9 +459,7 @@
         "url": "https://bitbuy.ca/en/fees"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#3BA7FF",
-    "monogram": "BY"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "bitbuy-pro",
@@ -519,9 +503,7 @@
         "url": "https://bitbuy.ca/en/fees"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#3BA7FF",
-    "monogram": "BP"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "bitcoin-well",
@@ -577,9 +559,7 @@
         "url": "https://help.bitcoinwell.com/en/article/understanding-miner-fees-mv55ia/"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#F5A524",
-    "monogram": "BW"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "virgocx",
@@ -642,9 +622,7 @@
         "url": "https://virgocx.zendesk.com/hc/en-us/articles/36630330285972-How-to-set-Auto-Withdrawal-Address"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#A78BFA",
-    "monogram": "VX"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "coinsquare",
@@ -695,9 +673,7 @@
         "url": "https://www.coinsquare.com/en-ca/fees"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#5AA2FF",
-    "monogram": "CS"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "netcoins",
@@ -740,9 +716,7 @@
         "url": "https://netcoins.com/fees"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#F26D6D",
-    "monogram": "NC"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "coinbase",
@@ -784,9 +758,7 @@
         "url": "https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#4D8DFF",
-    "monogram": "CB"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "crypto-com",
@@ -835,9 +807,7 @@
         "url": "https://help.crypto.com/en/articles/9229617-cad-deposit-via-interac-request-money"
       }
     ],
-    "nuance_checked": "2026-12-23",
-    "brand_color": "#3E6FD8",
-    "monogram": "CC"
+    "nuance_checked": "2026-12-23"
   },
   {
     "slug": "fbtc",
@@ -871,9 +841,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "btcx",
@@ -911,9 +879,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "btcc",
@@ -947,9 +913,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "btcc-j",
@@ -983,9 +947,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "btcq",
@@ -1019,9 +981,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "ebit",
@@ -1059,9 +1019,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "wealthsimple-trade",
@@ -1095,9 +1053,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "questrade",
@@ -1135,9 +1091,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "nbdb",
@@ -1171,9 +1125,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "qtrade",
@@ -1211,9 +1163,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "ibkr",
@@ -1245,9 +1195,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "cibc-investors-edge",
@@ -1280,9 +1228,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "rbc-direct-investing",
@@ -1315,9 +1261,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "td-direct-investing",
@@ -1350,9 +1294,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "bmo-investorline",
@@ -1390,9 +1332,7 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   },
   {
     "slug": "scotia-itrade",
@@ -1425,8 +1365,6 @@
     "rail_notes": {},
     "privacy": [],
     "nuance_sources": [],
-    "nuance_checked": null,
-    "brand_color": null,
-    "monogram": null
+    "nuance_checked": null
   }
 ]

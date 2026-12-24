@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-type E = { slug: string; kind: string; custody: string | null; rails: string[]; privacy: { kind: string; detail: string }[]; btc_withdrawal: string; monogram: string | null; brand_color: string | null; tags: string[] };
+type E = { slug: string; kind: string; custody: string | null; rails: string[]; privacy: { kind: string; detail: string }[]; btc_withdrawal: string; tags: string[] };
 const entries: E[] = JSON.parse(readFileSync(new URL("../data/entries.json", import.meta.url), "utf8"));
 const by = (s: string) => entries.find((e) => e.slug === s)!;
 const platforms = entries.filter((e) => e.kind === "exchange" || e.kind === "app");
@@ -32,9 +32,8 @@ test("NDAX withdrawal fee uses current Flex/Standard/Express tiers", () => {
   for (const s of ["Flex", "0.00007", "0.00014", "Lightning"]) assert.ok(w.includes(s), s);
 });
 
-test("ETFs and brokers carry no custody nuance; every platform has a monogram tile", () => {
-  for (const e of entries.filter((x) => x.kind === "etf" || x.kind === "broker")) { assert.equal(e.custody, null); assert.equal(e.monogram, null); }
-  assert.ok(platforms.every((e) => e.monogram && /^#[0-9A-F]{6}$/i.test(e.brand_color ?? "")));
+test("ETFs and brokers carry no custody nuance; non-custodial custody matches the non_custodial tag", () => {
+  for (const e of entries.filter((x) => x.kind === "etf" || x.kind === "broker")) assert.equal(e.custody, null);
   assert.deepEqual(platforms.filter((e) => e.custody === "non_custodial").map((e) => e.slug).sort(), platforms.filter((e) => e.tags.includes("non_custodial")).map((e) => e.slug).sort());
 });
 
@@ -47,9 +46,10 @@ test("verified withdrawal facts: Shakepay minimums, Newton $5 subsidy scope, Vir
   assert.ok(vx.btc_withdrawal.includes("$6 CAD"));
 });
 
-test("style tightening: no corner dot on monogram tiles; rank column never wraps", () => {
+test("no monogram tiles anywhere; rank column never wraps", () => {
   const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
-  assert.ok(!css.includes(".mono-tile::after"));
+  assert.ok(!/mono-tile|with-tile|th-tile/.test(css));
+  assert.ok(!JSON.stringify(entries).match(/"monogram"|"brand_color"/));
   assert.match(css, /\.table td\.rank \{[^}]*white-space: nowrap/);
   const table = readFileSync(new URL("../src/components/SatsTable.tsx", import.meta.url), "utf8");
   assert.ok(table.includes("Hover or tap any badge for a plain-English explainer."));
