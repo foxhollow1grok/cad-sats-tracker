@@ -10,6 +10,8 @@ import { breadcrumbLd, faqLd, graphLd, type Faq } from "@/lib/jsonld";
 import { pageOg } from "@/lib/og";
 import { Breadcrumbs, FaqSection, JsonLd } from "@/components/Seo";
 import { platformDescription } from "@/lib/seo-description";
+import Monogram from "@/components/Monogram";
+import CustodyCard from "@/components/CustodyCard";
 
 export const revalidate = 300;
 
@@ -65,7 +67,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <Breadcrumbs crumbs={crumbs} />
       <section className="hero">
         <span className="tiny muted">{KIND_LABEL[entry.kind]}</span>
-        <h1>{entry.name}</h1>
+        <h1 className="with-tile"><Monogram entry={entry} size={28} /><span>{entry.name}</span></h1>
         <p>{entry.summary}</p>
       </section>
       <div className="grid2">
@@ -96,6 +98,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <p style={{ marginTop: 12 }}>{entry.tags.filter((t) => TAG_LABEL[t]).map((t) => <span key={t} className="tagpill">{TAG_LABEL[t]}</span>)}</p>
             <p style={{ marginTop: 12 }}><a className="btn" href={outbound} rel="sponsored nofollow noopener" target="_blank">Visit {entry.name.replace(/\s*\(.*\)$/, "")} →</a></p>
           </div>
+          <CustodyCard entry={entry} />
           <div className="card">
             <h2>Sources</h2>
             <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>

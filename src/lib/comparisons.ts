@@ -34,7 +34,7 @@ export const COMPARISONS: Comparison[] = [
     faq: [
       { q: "Is NDAX or Kraken Pro cheaper for buying bitcoin in Canada?", a: "On market orders, NDAX is usually cheaper because its flat 0.20% fee is lower than Kraken Pro's 0.80% starting taker fee. The live table above shows exactly how many sats each gets you right now, including the order-book price." },
       { q: "Does Kraken Pro get cheaper if I use limit orders?", a: "Yes. Kraken Pro's starting maker fee for limit orders that rest on the book is 0.40%, half its 0.80% taker fee. We rank Kraken Pro using the 0.80% taker fee, so a patient limit order can do better than the number shown." },
-      { q: "Can I withdraw bitcoin to my own wallet from both?", a: "Yes. NDAX charges a flat network fee per withdrawal, and Kraken charges 0.000015 BTC per bitcoin withdrawal. Withdrawal fees aren't included in the sats numbers." },
+      { q: "Can I withdraw bitcoin to my own wallet from both?", a: "Yes. NDAX lets you pick a Bitcoin withdrawal speed: Flex is free (within 12 hours), Standard is 0.00007 BTC, Express is 0.00014 BTC. Kraken charges 0.000015 BTC per bitcoin withdrawal. Withdrawal fees aren't included in the sats numbers." },
     ],
   },
   {
@@ -48,7 +48,7 @@ export const COMPARISONS: Comparison[] = [
     faq: [
       { q: "Is NDAX cheaper than Shakepay?", a: "For a one-time buy, usually yes: NDAX's 0.20% fee is well below Shakepay's spread. For weekly recurring buys, Shakepay's $0 spread after the first week can make it cheaper over a year. The tables above show both, live." },
       { q: "Why can Shakepay win for weekly buys?", a: "Shakepay charges a spread on the first recurring buy, then $0 spread on bitcoin recurring buys from day 8. Over 52 weekly buys, that pulls its yearly cost down sharply." },
-      { q: "Are bitcoin withdrawals free on Shakepay?", a: "Shakepay withdrawals at normal speed (about 12 hours) are free; fast withdrawals cost a network fee. NDAX charges a flat network fee per withdrawal." },
+      { q: "Are bitcoin withdrawals free on Shakepay?", a: "Shakepay withdrawals at normal speed (about 12 hours) are free; fast withdrawals cost a network fee. On NDAX, Flex withdrawals are free (within 12 hours), Standard is 0.00007 BTC and Express is 0.00014 BTC." },
     ],
   },
   {
@@ -90,7 +90,7 @@ export const COMPARISONS: Comparison[] = [
     faq: [
       { q: "Is Bull Bitcoin or NDAX cheaper?", a: "NDAX is usually cheaper per sat because its 0.20% fee is lower than the spread built into Bull Bitcoin's buy price. The live tables above show the current gap in sats." },
       { q: "Does Bull Bitcoin hold my bitcoin?", a: "No. Bull Bitcoin is non-custodial, so each purchase is paid out to your own wallet. It charges no trading fee; the cost is in the spread." },
-      { q: "Are Bull Bitcoin payouts free?", a: "Standard on-chain payouts are free (express costs the priority network fee), and Lightning and Liquid payouts are free. NDAX charges a flat network fee per withdrawal." },
+      { q: "Are Bull Bitcoin payouts free?", a: "Standard on-chain payouts are free (express costs the priority network fee), and Lightning and Liquid payouts are free. On NDAX, Flex withdrawals are free (within 12 hours), Standard is 0.00007 BTC and Express is 0.00014 BTC, and Lightning withdrawals are 0.1%." },
     ],
   },
 ];

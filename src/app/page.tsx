@@ -61,7 +61,7 @@ export default async function Home() {
       <div className="grid2">
         <div>
           <div className="card" style={{ padding: "6px 10px" }}>
-            <SatsTable ranked={ranked} amount={AMOUNT} />
+            <SatsTable ranked={ranked} amount={AMOUNT} badgeHint />
           </div>
 
           {unranked.length > 0 && (

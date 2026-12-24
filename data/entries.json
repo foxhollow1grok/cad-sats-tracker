@@ -17,7 +17,7 @@
     "fee_summary": "Flat 0.20% trading fee on every buy and sell, charged on top of the order-book price. No volume tiers, no maker/taker split.",
     "funding": "Interac e-Transfer, wire and crypto deposits are free. CAD withdrawals: Interac e-Transfer $1.50, EFT $4.99.",
     "limits": "Interac e-Transfer withdrawals up to $10,000 per transaction. Minimum trade roughly $1 to $5 depending on the coin.",
-    "btc_withdrawal": "Flat network fee per withdrawal (NDAX's own worked example shows 0.00005 BTC), shown before you confirm.",
+    "btc_withdrawal": "On the Bitcoin network, pick a speed: Flex is free (processed within 12 hours), Standard is 0.00007 BTC (within 4 hours), Express is 0.00014 BTC (up to 15 minutes). Lightning withdrawals cost 0.1%.",
     "self_custody": true,
     "summary": "Calgary-based exchange with a real order book and a flat 0.20% fee. Usually one of the cheapest ways to buy bitcoin in CAD if you're fine placing the order yourself.",
     "website_url": "https://ndax.io/",
@@ -26,7 +26,31 @@
         "label": "NDAX fees page",
         "url": "https://ndax.io/fees"
       }
-    ]
+    ],
+    "custody": "custodial",
+    "rails": [
+      "on_chain",
+      "lightning"
+    ],
+    "custody_note": "Custodial: NDAX holds your bitcoin until you withdraw it to your own wallet.",
+    "rail_notes": {
+      "on_chain": "Choose a speed: Flex free (within 12 hours), Standard 0.00007 BTC (within 4 hours), or Express 0.00014 BTC (up to 15 minutes).",
+      "lightning": "Lightning withdrawals cost 0.1% (they were free for the first 3 months after Lightning launched on May 12, 2026)."
+    },
+    "privacy": [],
+    "nuance_sources": [
+      {
+        "label": "NDAX: Bitcoin withdrawal methods (Express, Standard, Flex)",
+        "url": "https://ndax.io/en/support/withdrawals_and_internal_transfers/bitcoin-withdrawal-methods-express-standard-and-flex-"
+      },
+      {
+        "label": "NDAX: BTC Lightning deposits and withdrawals",
+        "url": "https://ndax.io/en/blog/article/move-bitcoin-faster-with-btc-lightning-on-ndax"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#2DD4BF",
+    "monogram": "ND"
   },
   {
     "slug": "kraken-pro",
@@ -56,7 +80,31 @@
         "label": "Kraken crypto withdrawal fees",
         "url": "https://support.kraken.com/articles/360000767986-cryptocurrency-withdrawal-fees-and-minimums"
       }
-    ]
+    ],
+    "custody": "custodial",
+    "rails": [
+      "on_chain",
+      "lightning"
+    ],
+    "custody_note": "Custodial: Kraken holds your bitcoin until you withdraw it to your own wallet.",
+    "rail_notes": {
+      "on_chain": "0.000015 BTC per bitcoin withdrawal.",
+      "lightning": "Lightning withdrawals cost 0 + 0.1%."
+    },
+    "privacy": [],
+    "nuance_sources": [
+      {
+        "label": "Kraken Pro fees",
+        "url": "https://www.kraken.com/pro/fees"
+      },
+      {
+        "label": "Kraken crypto withdrawal fees",
+        "url": "https://support.kraken.com/articles/360000767986-cryptocurrency-withdrawal-fees-and-minimums"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#8B7CF6",
+    "monogram": "KP"
   },
   {
     "slug": "kraken",
@@ -86,7 +134,31 @@
         "label": "Kraken crypto withdrawal fees",
         "url": "https://support.kraken.com/articles/360000767986-cryptocurrency-withdrawal-fees-and-minimums"
       }
-    ]
+    ],
+    "custody": "custodial",
+    "rails": [
+      "on_chain",
+      "lightning"
+    ],
+    "custody_note": "Custodial: Kraken holds your bitcoin until you withdraw it to your own wallet.",
+    "rail_notes": {
+      "on_chain": "0.000015 BTC per bitcoin withdrawal.",
+      "lightning": "Lightning withdrawals cost 0 + 0.1%."
+    },
+    "privacy": [],
+    "nuance_sources": [
+      {
+        "label": "Kraken fee schedule",
+        "url": "https://www.kraken.com/features/fee-schedule"
+      },
+      {
+        "label": "Kraken crypto withdrawal fees",
+        "url": "https://support.kraken.com/articles/360000767986-cryptocurrency-withdrawal-fees-and-minimums"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#8B7CF6",
+    "monogram": "KR"
   },
   {
     "slug": "bull-bitcoin",
@@ -124,7 +196,44 @@
         "label": "Bitcoin Basics review (Canadian funding details)",
         "url": "https://bitcoinbasics.com/exchanges/bull-bitcoin/"
       }
-    ]
+    ],
+    "custody": "non_custodial",
+    "rails": [
+      "on_chain",
+      "lightning",
+      "liquid"
+    ],
+    "custody_note": "Non-custodial: every buy is paid out straight to your own wallet. Bull Bitcoin never holds your coins.",
+    "rail_notes": {
+      "on_chain": "Free standard on-chain payout (about 1 hour, 0.001 BTC minimum); express pays the priority network fee.",
+      "lightning": "Free Lightning payouts (up to 0.15 BTC).",
+      "liquid": "Free Liquid payouts (0.00001 BTC minimum). Bull Bitcoin is the only platform we rank that supports Liquid."
+    },
+    "privacy": [
+      {
+        "kind": "payjoin",
+        "label": "Payjoin by default (BULL Wallet)",
+        "detail": "On-chain buys and sells made inside BULL Wallet are Payjoins by default, which makes the trade harder to trace on-chain. Announced Nov 5, 2026. Not applied to website buys, Lightning or Liquid trades, or your first buy into an empty wallet."
+      },
+      {
+        "kind": "batched",
+        "label": "Hourly batched on-chain payouts",
+        "detail": "Standard on-chain payouts are batched and free (0.001 BTC minimum, about 1 hour). Express payouts skip the batch and pay the priority network fee."
+      }
+    ],
+    "nuance_sources": [
+      {
+        "label": "Bull Bitcoin: Payjoin trading (non-custodial exchange)",
+        "url": "https://www.bullbitcoin.com/blog/payjoin-trading"
+      },
+      {
+        "label": "Bull Bitcoin rates and payout fees (on-chain, Lightning, Liquid)",
+        "url": "https://www.bullbitcoin.com/rates"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#F2B134",
+    "monogram": "BB"
   },
   {
     "slug": "shakepay",
@@ -146,7 +255,7 @@
     "fee_summary": "No commission. Shakepay targets a spread of 0.5% to 2.0% over its benchmark price (up to 1.5% more in bad market conditions). We use the top of the normal range, 2.0%. Bitcoin recurring buys get $0 spread starting on day 8.",
     "funding": "Interac e-Transfer in and out free (min $5, max $10,000). Wire free (min $10,000).",
     "limits": "Interac e-Transfer up to $10,000 per transfer.",
-    "btc_withdrawal": "Free at normal speed (about 12 hours); fast speed (about 10 minutes) costs a network fee. Minimum 0.00005 BTC.",
+    "btc_withdrawal": "Normal speed (sent within 1 to 12 hours) is free, minimum 0.0005 BTC. Fast speed (about 10 minutes): your first fast withdrawal each calendar month is free, then a network fee shown before you send; minimum 0.00005 BTC.",
     "self_custody": true,
     "summary": "Montreal-based app. One-time buys carry a spread, but weekly or daily bitcoin recurring buys are $0 spread after the first week, which makes it one of the cheapest options for stacking every week.",
     "website_url": "https://shakepay.com/",
@@ -160,10 +269,50 @@
         "url": "https://help.shakepay.com/en/articles/3171250-how-does-shakepay-make-money"
       },
       {
+        "label": "Shakepay: send crypto using fast or normal speed (minimums and free fast withdrawal)",
+        "url": "https://help.shakepay.com/en/articles/2711769-how-to-send-crypto-to-an-external-wallet-using-fast-or-normal-speed"
+      },
+      {
+        "label": "Shakepay: Lightning withdrawals and fees",
+        "url": "https://help.shakepay.com/en/articles/12334301-how-to-receive-or-withdraw-bitcoin-on-the-lightning-network"
+      },
+      {
         "label": "$0 spread on bitcoin recurring buys",
         "url": "https://help.shakepay.com/en/articles/14040432-0-spread-on-bitcoin-recurring-buys-and-payroll-auto-buys"
       }
-    ]
+    ],
+    "custody": "custodial",
+    "rails": [
+      "on_chain",
+      "lightning"
+    ],
+    "custody_note": "Custodial: Shakepay holds your bitcoin until you withdraw it to your own wallet.",
+    "rail_notes": {
+      "on_chain": "Normal speed (1 to 12 hours): free, minimum 0.0005 BTC. Fast speed (about 10 minutes): first fast withdrawal each calendar month free, then a network fee; minimum 0.00005 BTC.",
+      "lightning": "Lightning withdrawals cost 1 sat + 0.0021%. Your first BTC withdrawal of the month is free, whether on-chain or Lightning."
+    },
+    "privacy": [],
+    "nuance_sources": [
+      {
+        "label": "Shakepay fees",
+        "url": "https://shakepay.com/fees"
+      },
+      {
+        "label": "How does Shakepay make money? (spread range)",
+        "url": "https://help.shakepay.com/en/articles/3171250-how-does-shakepay-make-money"
+      },
+      {
+        "label": "Shakepay: send crypto using fast or normal speed (minimums and free fast withdrawal)",
+        "url": "https://help.shakepay.com/en/articles/2711769-how-to-send-crypto-to-an-external-wallet-using-fast-or-normal-speed"
+      },
+      {
+        "label": "Shakepay: Lightning withdrawals and fees",
+        "url": "https://help.shakepay.com/en/articles/12334301-how-to-receive-or-withdraw-bitcoin-on-the-lightning-network"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#4C8DFF",
+    "monogram": "SP"
   },
   {
     "slug": "wealthsimple",
@@ -199,7 +348,29 @@
         "label": "Withdraw crypto to an external wallet",
         "url": "https://help.wealthsimple.com/hc/en-ca/articles/4415114270363-Withdraw-crypto-to-an-external-wallet"
       }
-    ]
+    ],
+    "custody": "custodial",
+    "rails": [
+      "on_chain"
+    ],
+    "custody_note": "Custodial: Wealthsimple Crypto holds your bitcoin until you withdraw it to your own wallet.",
+    "rail_notes": {
+      "on_chain": "Bitcoin network fee, estimated and shown before you send. C$5 minimum."
+    },
+    "privacy": [],
+    "nuance_sources": [
+      {
+        "label": "Wealthsimple crypto fee schedule",
+        "url": "https://www.wealthsimple.com/en-ca/legal/fees/crypto"
+      },
+      {
+        "label": "What crypto buy and sell prices include",
+        "url": "https://help.wealthsimple.com/hc/en-ca/articles/360058451693-What-crypto-buy-and-sell-prices-include"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#E8E4DC",
+    "monogram": "WS"
   },
   {
     "slug": "newton",
@@ -216,7 +387,7 @@
     "fee_summary": "Trading fee of 1.00% to 1.15% for BTC (Tier 1), shown for each trade. We use 1.15%. Signature Program clients may get fees as low as 0.05%.",
     "funding": "Not verified on the pages we checked.",
     "limits": "Not published on the pages we checked.",
-    "btc_withdrawal": "Free Lane: Newton covers the network fee, processed nightly. Standard: network fee, about 2 hours. Fast: $10 plus network fee, 20 to 30 minutes.",
+    "btc_withdrawal": "Free Lane: processed nightly, Newton covers the network fee. Standard Lane: network fee only, about every 2 hours. Fast Lane: $10 CAD plus the network fee, within about 20 to 30 minutes. Newton's $5 daily network-fee subsidy is for other coins, not BTC.",
     "self_custody": true,
     "summary": "Toronto-based app with a simple explicit fee. The free nightly withdrawal lane is handy for moving coins to your own wallet.",
     "website_url": "https://www.newton.co/",
@@ -228,8 +399,38 @@
       {
         "label": "Newton BTC withdrawal lanes",
         "url": "https://help.newton.co/hc/en-us/articles/31400699125395-BTC-Withdrawal-Lanes"
+      },
+      {
+        "label": "Newton help: What are Newton's fees? (BTC lanes; $5 subsidy for other coins)",
+        "url": "https://help.newton.co/hc/en-us/articles/360052371793-What-are-Newton-s-Fees"
       }
-    ]
+    ],
+    "custody": "custodial",
+    "rails": [
+      "on_chain"
+    ],
+    "custody_note": "Custodial: Newton holds your bitcoin until you withdraw it to your own wallet.",
+    "rail_notes": {
+      "on_chain": "Free Lane: processed nightly, Newton covers the network fee. Standard Lane: network fee only, about every 2 hours. Fast Lane: $10 CAD plus the network fee, within about 20 to 30 minutes. Newton's $5 daily network-fee subsidy is for other coins, not BTC."
+    },
+    "privacy": [],
+    "nuance_sources": [
+      {
+        "label": "Newton fees",
+        "url": "https://www.newton.co/fees"
+      },
+      {
+        "label": "Newton BTC withdrawal lanes",
+        "url": "https://help.newton.co/hc/en-us/articles/31400699125395-BTC-Withdrawal-Lanes"
+      },
+      {
+        "label": "Newton help: What are Newton's fees? (BTC lanes; $5 subsidy for other coins)",
+        "url": "https://help.newton.co/hc/en-us/articles/360052371793-What-are-Newton-s-Fees"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#3DDC84",
+    "monogram": "NW"
   },
   {
     "slug": "bitbuy",
@@ -256,7 +457,25 @@
         "label": "Bitbuy fee schedule (updated July 22, 2026)",
         "url": "https://bitbuy.ca/en/fees"
       }
-    ]
+    ],
+    "custody": "custodial",
+    "rails": [
+      "on_chain"
+    ],
+    "custody_note": "Custodial: Bitbuy (Express trade) holds your bitcoin until you withdraw it to your own wallet.",
+    "rail_notes": {
+      "on_chain": "Dynamic fee based on network conditions, shown before you confirm."
+    },
+    "privacy": [],
+    "nuance_sources": [
+      {
+        "label": "Bitbuy fee schedule (updated July 22, 2026)",
+        "url": "https://bitbuy.ca/en/fees"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#3BA7FF",
+    "monogram": "BY"
   },
   {
     "slug": "bitbuy-pro",
@@ -284,7 +503,25 @@
         "label": "Bitbuy fee schedule (updated July 22, 2026)",
         "url": "https://bitbuy.ca/en/fees"
       }
-    ]
+    ],
+    "custody": "custodial",
+    "rails": [
+      "on_chain"
+    ],
+    "custody_note": "Custodial: Bitbuy Pro trade holds your bitcoin until you withdraw it to your own wallet.",
+    "rail_notes": {
+      "on_chain": "Dynamic fee based on network conditions, shown before you confirm."
+    },
+    "privacy": [],
+    "nuance_sources": [
+      {
+        "label": "Bitbuy fee schedule (updated July 22, 2026)",
+        "url": "https://bitbuy.ca/en/fees"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#3BA7FF",
+    "monogram": "BP"
   },
   {
     "slug": "bitcoin-well",
@@ -312,7 +549,37 @@
         "label": "Bitcoin Well rates (CA)",
         "url": "https://bitcoinwell.com/ca/rates"
       }
-    ]
+    ],
+    "custody": "non_custodial",
+    "rails": [
+      "on_chain",
+      "lightning"
+    ],
+    "custody_note": "Non-custodial: bitcoin is delivered to your own wallet (self-custody by default).",
+    "rail_notes": {
+      "on_chain": "Batched on-chain delivery is free; a priority delivery deducts the miner fee.",
+      "lightning": "Lightning delivery supported."
+    },
+    "privacy": [
+      {
+        "kind": "batched",
+        "label": "Batched on-chain payouts",
+        "detail": "Free batched on-chain delivery groups several payouts into one transaction; choosing priority delivery deducts the miner fee."
+      }
+    ],
+    "nuance_sources": [
+      {
+        "label": "Bitcoin Well rates (CA)",
+        "url": "https://bitcoinwell.com/ca/rates"
+      },
+      {
+        "label": "Bitcoin Well: understanding miner fees (batched option)",
+        "url": "https://help.bitcoinwell.com/en/article/understanding-miner-fees-mv55ia/"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#F5A524",
+    "monogram": "BW"
   },
   {
     "slug": "virgocx",
@@ -330,7 +597,7 @@
     "fee_summary": "0.95% spread on BTC and ETH against CAD (may go higher in extreme market conditions). No separate trading fee. Card purchases carry a processing fee (debit 2.99%+, credit 3.99%+).",
     "funding": "Card processing fees apply to direct card purchases. A $45 account-closing fee applies if you close with a balance.",
     "limits": "Vary based on your risk level.",
-    "btc_withdrawal": "Non-custodial since April 2025: crypto goes to your wallet. Network fees apply; the first withdrawal each month gets up to $6 subsidized.",
+    "btc_withdrawal": "Non-custodial since April 2025: buys are auto-sent to your own wallet within about 10 minutes. Network fees are charged on withdrawals; the first withdrawal each calendar month gets up to $6 CAD subsidized.",
     "self_custody": true,
     "summary": "Toronto-based and non-custodial since April 2025, with a fixed published spread for bitcoin.",
     "website_url": "https://virgocx.ca/",
@@ -338,8 +605,46 @@
       {
         "label": "VirgoCX fees",
         "url": "https://virgocx.ca/en-fees"
+      },
+      {
+        "label": "VirgoCX: going non-custodial on April 4, 2025",
+        "url": "https://virgocx.zendesk.com/hc/en-us/articles/36283082240404-VirgoCX-is-Going-Non-Custodial-on-April-4-2025"
+      },
+      {
+        "label": "VirgoCX FAQ: transition to non-custodial (auto-send within ~10 minutes)",
+        "url": "https://virgocx.zendesk.com/hc/en-us/articles/36310906561684-FAQs-on-VirgoCX-s-Transition-to-Non-Custodial-Service"
+      },
+      {
+        "label": "VirgoCX: how to set an Auto Withdrawal Address",
+        "url": "https://virgocx.zendesk.com/hc/en-us/articles/36630330285972-How-to-set-Auto-Withdrawal-Address"
       }
-    ]
+    ],
+    "custody": "non_custodial",
+    "rails": [
+      "on_chain"
+    ],
+    "custody_note": "Non-custodial since April 4, 2025: VirgoCX ended custodial accounts and no longer holds crypto for customers. You set your own wallet as your Auto Withdrawal Address before buying, and each buy is sent there automatically within about 10 minutes (you can withdraw it manually sooner). So it is direct-to-wallet like Bull Bitcoin and Bitcoin Well, with a short hand-off rather than a held balance. One nuance: crypto you deposit to sell must be sold or withdrawn within 4 hours, or VirgoCX sells it at market price.",
+    "rail_notes": {
+      "on_chain": "Buys are auto-sent on-chain to your Auto Withdrawal Address within about 10 minutes. Network fees are charged on withdrawals; the first withdrawal each calendar month gets up to $6 CAD subsidized."
+    },
+    "privacy": [],
+    "nuance_sources": [
+      {
+        "label": "VirgoCX: going non-custodial on April 4, 2025",
+        "url": "https://virgocx.zendesk.com/hc/en-us/articles/36283082240404-VirgoCX-is-Going-Non-Custodial-on-April-4-2025"
+      },
+      {
+        "label": "VirgoCX FAQ: transition to non-custodial (auto-send within ~10 minutes)",
+        "url": "https://virgocx.zendesk.com/hc/en-us/articles/36310906561684-FAQs-on-VirgoCX-s-Transition-to-Non-Custodial-Service"
+      },
+      {
+        "label": "VirgoCX: how to set an Auto Withdrawal Address",
+        "url": "https://virgocx.zendesk.com/hc/en-us/articles/36630330285972-How-to-set-Auto-Withdrawal-Address"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#A78BFA",
+    "monogram": "VX"
   },
   {
     "slug": "coinsquare",
@@ -370,7 +675,29 @@
         "label": "Coinsquare fees page",
         "url": "https://www.coinsquare.com/en-ca/fees"
       }
-    ]
+    ],
+    "custody": "custodial",
+    "rails": [
+      "on_chain"
+    ],
+    "custody_note": "Custodial: Coinsquare holds your bitcoin until you withdraw it to your own wallet.",
+    "rail_notes": {
+      "on_chain": "Withdrawal fees vary by asset and are listed on Coinsquare's fees page and shown before you withdraw."
+    },
+    "privacy": [],
+    "nuance_sources": [
+      {
+        "label": "Coinsquare fee schedule (effective Oct 1, 2026)",
+        "url": "https://www.coinsquare.com/en-ca/legal/ccml-fs"
+      },
+      {
+        "label": "Coinsquare fees page",
+        "url": "https://www.coinsquare.com/en-ca/fees"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#5AA2FF",
+    "monogram": "CS"
   },
   {
     "slug": "netcoins",
@@ -397,7 +724,25 @@
         "label": "Netcoins fees",
         "url": "https://netcoins.com/fees"
       }
-    ]
+    ],
+    "custody": "custodial",
+    "rails": [
+      "on_chain"
+    ],
+    "custody_note": "Custodial: Netcoins holds your bitcoin until you withdraw it to your own wallet.",
+    "rail_notes": {
+      "on_chain": "0.00014 BTC flat (minimum withdrawal 0.00028 BTC)."
+    },
+    "privacy": [],
+    "nuance_sources": [
+      {
+        "label": "Netcoins fees",
+        "url": "https://netcoins.com/fees"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#F26D6D",
+    "monogram": "NC"
   },
   {
     "slug": "coinbase",
@@ -423,7 +768,25 @@
         "label": "Coinbase pricing and fees disclosures",
         "url": "https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees"
       }
-    ]
+    ],
+    "custody": "custodial",
+    "rails": [
+      "on_chain"
+    ],
+    "custody_note": "Custodial: Coinbase holds your bitcoin until you withdraw it to your own wallet.",
+    "rail_notes": {
+      "on_chain": "Network fee estimated by Coinbase at the time you send."
+    },
+    "privacy": [],
+    "nuance_sources": [
+      {
+        "label": "Coinbase pricing and fees disclosures",
+        "url": "https://help.coinbase.com/en/coinbase/trading-and-funding/pricing-and-fees/fees"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#4D8DFF",
+    "monogram": "CB"
   },
   {
     "slug": "crypto-com",
@@ -452,7 +815,29 @@
         "label": "CAD deposit via Interac Request Money",
         "url": "https://help.crypto.com/en/articles/9229617-cad-deposit-via-interac-request-money"
       }
-    ]
+    ],
+    "custody": "custodial",
+    "rails": [
+      "on_chain"
+    ],
+    "custody_note": "Custodial: Crypto.com holds your bitcoin until you withdraw it to your own wallet.",
+    "rail_notes": {
+      "on_chain": "Not published on the pages we checked."
+    },
+    "privacy": [],
+    "nuance_sources": [
+      {
+        "label": "Crypto.com Canada",
+        "url": "https://crypto.com/ca"
+      },
+      {
+        "label": "CAD deposit via Interac Request Money",
+        "url": "https://help.crypto.com/en/articles/9229617-cad-deposit-via-interac-request-money"
+      }
+    ],
+    "nuance_checked": "2026-12-23",
+    "brand_color": "#3E6FD8",
+    "monogram": "CC"
   },
   {
     "slug": "fbtc",
@@ -479,7 +864,16 @@
         "label": "Fidelity FBTC product page",
         "url": "https://www.fidelity.ca/en/products/etfs/fbtc/"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "btcx",
@@ -510,7 +904,16 @@
         "label": "CI Galaxy Bitcoin ETF Facts",
         "url": "https://funds.cifinancial.com/en/documents/static/Fund_ETF_Facts_(POS)/Alternative_Investments/51750/CIGalaxyBitcoinETF_ETF_fact_document.pdf"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "btcc",
@@ -537,7 +940,16 @@
         "label": "Purpose Bitcoin ETF page",
         "url": "https://www.purposeinvest.com/funds/purpose-bitcoin-etf"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "btcc-j",
@@ -564,7 +976,16 @@
         "label": "Purpose Bitcoin ETF page",
         "url": "https://www.purposeinvest.com/funds/purpose-bitcoin-etf"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "btcq",
@@ -591,7 +1012,16 @@
         "label": "3iQ Bitcoin ETF page",
         "url": "https://www.3iq.io/our-funds/bitcoin-etf"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "ebit",
@@ -622,7 +1052,16 @@
         "label": "Evolve Bitcoin ETF MRFP (2025)",
         "url": "https://evolveetfs.com/wp-content/uploads/2026/03/15-MRFP-Evolve-Bitcoin-ETF-E.pdf"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "wealthsimple-trade",
@@ -649,7 +1088,16 @@
         "label": "Wealthsimple Trade fee schedule",
         "url": "https://www.wealthsimple.com/en-ca/legal/fees/trade"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "questrade",
@@ -680,7 +1128,16 @@
         "label": "Questrade transaction fees",
         "url": "https://www.questrade.com/pricing/self-directed-commissions-plans-fees/transaction"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "nbdb",
@@ -707,7 +1164,16 @@
         "label": "NBDB rates and pricing",
         "url": "https://www.nbc.ca/en/direct-brokerage/pricing.html"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "qtrade",
@@ -738,7 +1204,16 @@
         "label": "Qtrade moves to $0 commission trading",
         "url": "https://www.qtrade.ca/en/investor/about/news/Qtrade-moves-to-0-commission-trading.html"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "ibkr",
@@ -763,7 +1238,16 @@
         "label": "IBKR Canada stock commissions",
         "url": "https://www.interactivebrokers.ca/en/pricing/commissions-stocks.php"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "cibc-investors-edge",
@@ -789,7 +1273,16 @@
         "label": "CIBC Investor's Edge pricing",
         "url": "https://www.investorsedge.cibc.com/en/pricing.html"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "rbc-direct-investing",
@@ -815,7 +1308,16 @@
         "label": "RBC Direct Investing pricing",
         "url": "https://www.rbcdirectinvesting.com/pricing/"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "td-direct-investing",
@@ -841,7 +1343,16 @@
         "label": "TD Direct Investing pricing",
         "url": "https://www.td.com/ca/en/investing/direct-investing/pricing"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "bmo-investorline",
@@ -872,7 +1383,16 @@
         "label": "BMO newsroom: commission-free trades (Sep 9, 2026)",
         "url": "https://newsroom.bmo.com/2026-09-09-BMO-Commission-Free-Stock-and-ETF-Trades-with-BMO-InvestorLine"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   },
   {
     "slug": "scotia-itrade",
@@ -898,6 +1418,15 @@
         "label": "Scotia iTRADE pricing",
         "url": "https://www.scotiaitrade.com/en/home/pricing.html"
       }
-    ]
+    ],
+    "custody": null,
+    "rails": [],
+    "custody_note": null,
+    "rail_notes": {},
+    "privacy": [],
+    "nuance_sources": [],
+    "nuance_checked": null,
+    "brand_color": null,
+    "monogram": null
   }
 ]

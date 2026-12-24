@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Entry } from "@/lib/types";
 import { KIND_LABEL, TAG_LABEL } from "@/lib/entries";
+import Monogram from "@/components/Monogram";
+import Qualifiers from "@/components/Qualifiers";
 
 const KINDS = [["all", "All"], ["exchange", "Exchanges"], ["app", "Apps"], ["etf", "ETFs"], ["broker", "Brokers"]] as const;
 const FEATURES = ["interac", "self_custody", "non_custodial", "bitcoin_only", "order_book", "recurring", "zero_spread_recurring", "tfsa_rrsp", "zero_commission"];
@@ -28,7 +30,7 @@ export default function Directory({ entries, initialType }: { entries: Entry[]; 
     const qq = query.trim().toLowerCase();
     return entries.filter((e) => {
       if (kind !== "all" && e.kind !== kind) return false;
-      if (features.some((f) => !e.tags.includes(f))) return false;
+      if (features.some((f) => (f === "non_custodial" ? e.custody !== "non_custodial" && !e.tags.includes(f) : !e.tags.includes(f)))) return false;
       if (!qq) return true;
       const hay = [e.name, e.ticker, e.summary, e.fee_summary, ...e.tags.map((t) => TAG_LABEL[t] || t)].join(" ").toLowerCase();
       return qq.split(/\s+/).every((w) => hay.includes(w));
@@ -66,12 +68,13 @@ export default function Directory({ entries, initialType }: { entries: Entry[]; 
       ) : (
         <div className="listing">
           {results.map((e) => (
-            <Link key={e.slug} href={`/platforms/${e.slug}`} className="card">
+            <div key={e.slug} className="card">
               <span className="tiny muted">{KIND_LABEL[e.kind]}</span>
-              <strong>{e.name}</strong>
+              <span className="dir-head"><Monogram entry={e} /><Link href={`/platforms/${e.slug}`} className="dir-name"><strong>{e.name}</strong></Link></span>
               <span className="small">{costLine(e)}</span>
-              <span>{e.tags.filter((t) => TAG_LABEL[t] && !["etf", "broker"].includes(t)).slice(0, 4).map((t) => <span key={t} className="tagpill">{TAG_LABEL[t]}</span>)}</span>
-            </Link>
+              <span>{e.tags.filter((t) => TAG_LABEL[t] && !["etf", "broker", "non_custodial"].includes(t)).slice(0, 4).map((t) => <span key={t} className="tagpill">{TAG_LABEL[t]}</span>)}</span>
+              <Qualifiers entry={e} />
+            </div>
           ))}
         </div>
       )}

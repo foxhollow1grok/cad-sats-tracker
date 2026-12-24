@@ -3,6 +3,11 @@ export type PricingModel =
   | "orderbook_live" | "orderbook_est" | "quote_live" | "spread" | "spread_est"
   | "fee_only" | "unpublished" | "etf" | "broker";
 
+export type Custody = "custodial" | "non_custodial";
+export type Rail = "on_chain" | "lightning" | "liquid";
+export interface PrivacyFeature { kind: "payjoin" | "batched"; label: string; detail: string }
+export interface SourceLink { label: string; url: string }
+
 export interface Entry {
   slug: string;
   name: string;
@@ -29,7 +34,18 @@ export interface Entry {
   promo_source_url: string | null;
   website_url: string;
   referral_url: string | null;
-  sources: { label: string; url: string }[];
+  sources: SourceLink[];
+  // Custody, privacy and withdrawal-rail qualifiers (exchanges/apps only; null/empty for ETFs and brokers).
+  custody: Custody | null;
+  custody_note: string | null;
+  rails: Rail[];
+  rail_notes: Partial<Record<Rail, string>>;
+  privacy: PrivacyFeature[];
+  nuance_sources: SourceLink[];
+  nuance_checked: string | null;
+  // Signature brand colour (accent only) and 2-letter monogram for the 24x24 tile. No third-party logo files.
+  brand_color: string | null;
+  monogram: string | null;
   last_verified: string;
 }
 
