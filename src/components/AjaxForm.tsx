@@ -1,5 +1,7 @@
 "use client";
 import { useState, type ReactNode } from "react";
+import { currentAttribution } from "./AttributionTracker";
+import { hasAttribution } from "@/lib/attribution";
 
 export default function AjaxForm({ action, children, submitLabel, className = "stack", inline = false }: { action: string; children: ReactNode; submitLabel: string; className?: string; inline?: boolean }) {
   const [state, setState] = useState<{ status: "idle" | "busy" | "ok" | "err"; msg?: string }>({ status: "idle" });
@@ -7,7 +9,14 @@ export default function AjaxForm({ action, children, submitLabel, className = "s
     e.preventDefault();
     const form = e.currentTarget;
     setState({ status: "busy" });
-    const data = Object.fromEntries(new FormData(form).entries());
+    const data: Record<string, unknown> = Object.fromEntries(new FormData(form).entries());
+    // Newsletter signups carry the tab's campaign tags (cookie-free sessionStorage). Other forms are unchanged.
+    if (action === "/api/subscribe") {
+      try {
+        const attr = currentAttribution();
+        if (hasAttribution(attr)) Object.assign(data, attr);
+      } catch { /* ignore */ }
+    }
     try {
       const r = await fetch(action, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
       const j = await r.json().catch(() => ({}));

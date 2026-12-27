@@ -3,6 +3,7 @@ import Link from "next/link";
 import localFont from "next/font/local";
 import "./globals.css";
 import Beacon from "@/components/Beacon";
+import AttributionTracker from "@/components/AttributionTracker";
 import { SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 
 const archivo = localFont({ src: "../fonts/ArchivoBlack-Regular.ttf", weight: "400", variable: "--font-display", display: "swap" });
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         <Beacon />
+        <AttributionTracker />
       </body>
     </html>
   );

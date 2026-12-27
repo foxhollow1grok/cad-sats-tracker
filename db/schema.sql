@@ -159,3 +159,12 @@ CREATE TABLE IF NOT EXISTS pageview_sources (
   views INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, source)
 );
+
+-- Cookie-free campaign attribution on newsletter signups and outbound /go/ clicks.
+-- Nullable; added lazily by the app (ensureAttributionColumns) or by running these statements.
+ALTER TABLE signups ADD COLUMN IF NOT EXISTS utm_source TEXT;
+ALTER TABLE signups ADD COLUMN IF NOT EXISTS utm_medium TEXT;
+ALTER TABLE signups ADD COLUMN IF NOT EXISTS utm_campaign TEXT;
+ALTER TABLE sponsor_clicks ADD COLUMN IF NOT EXISTS utm_source TEXT;
+ALTER TABLE sponsor_clicks ADD COLUMN IF NOT EXISTS utm_medium TEXT;
+ALTER TABLE sponsor_clicks ADD COLUMN IF NOT EXISTS utm_campaign TEXT;

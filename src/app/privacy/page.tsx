@@ -33,12 +33,12 @@ export default function Page() {
 
         <h2>Visiting the site: cookie-free page counts</h2>
         <p>
-          Satsquatch does not set tracking cookies and does not use Google Analytics, ad pixels, or similar third-party trackers. To see which pages are useful, a small script on each page tells our server which page was viewed, which website the visit came from (only the site name, like <em>google.com</em> or <em>reddit.com</em>, never the full link), and a campaign tag if the link had one. We store these as daily totals per page and per source in a table called <code>pageview_sources</code> (plus daily totals per page). We do not store your IP address, device identifiers, or anything that ties a visit to you.
+          Satsquatch does not set tracking cookies and does not use Google Analytics, ad pixels, or similar third-party trackers. To see which pages are useful, a small script on each page tells our server which page was viewed, which website the visit came from (only the site name, like <em>google.com</em> or <em>reddit.com</em>, never the full link), and a campaign tag if the link had one. We store these as daily totals per page and per source in a table called <code>pageview_sources</code> (plus daily totals per page). We do not store your IP address, device identifiers, or anything that ties a visit to you. To carry that campaign tag from the landing page to a signup or an outbound click, your browser keeps it in session storage for that tab only. It is not a cookie, it is never sent to anyone else, and it is cleared when the tab closes.
         </p>
 
         <h2>Newsletter: the Satsquatch Monday report</h2>
         <p>
-          If you subscribe, we store your email address, the page you signed up from, and the date. Subscribers are stored in our Neon Postgres database and managed for delivery with Resend, our email delivery provider. We use your email only to send the weekly Monday report. By subscribing, you agree to receive it. Every issue has a one-click unsubscribe link that works immediately, and unsubscribed addresses are kept only so we don&apos;t email them again. We never sell or share subscriber emails for marketing.
+          If you subscribe, we store your email address, the page you signed up from, the date, and the campaign tag from the link that brought you to the site, if there was one. Subscribers are stored in our Neon Postgres database and managed for delivery with Resend, our email delivery provider. We use your email only to send the weekly Monday report. By subscribing, you agree to receive it. Every issue has a one-click unsubscribe link that works immediately, and unsubscribed addresses are kept only so we don&apos;t email them again. We never sell or share subscriber emails for marketing.
         </p>
 
         <h2>Forms: fee reports and sponsor inquiries</h2>
@@ -48,7 +48,7 @@ export default function Page() {
 
         <h2>Outbound and affiliate links</h2>
         <p>
-          Links to platforms go through <code>/go/</code> redirects on our site. When someone clicks one, we log which platform was clicked, the destination, and the page on our site the click came from, so we can count clicks. We don&apos;t attach your identity to it. Some outbound links may become referral (affiliate) links, which means the platform may pay us a commission at no cost to you; that never changes the rankings. Once you land on another company&apos;s site, its own privacy policy applies.
+          Links to platforms go through <code>/go/</code> redirects on our site. When someone clicks one, we log which platform was clicked, the destination, the page on our site the click came from, and the campaign tag from the link that brought them to the site, if there was one, so we can count clicks. We don&apos;t attach your identity to it. Some outbound links may become referral (affiliate) links, which means the platform may pay us a commission at no cost to you; that never changes the rankings. Once you land on another company&apos;s site, its own privacy policy applies.
         </p>
 
         <h2>Where data is stored</h2>
